@@ -29,6 +29,7 @@
 - T8 done: `GET /api/geocode` (Nominatim proxy) plus `LocationControl` (geolocation, typed place, denial message).
 - T7, T9–T12 done: frontend shell (React Router, TanStack Query, single API client, BRAND tokens, header/sub-nav/footer), Discover page (time presets and custom range, radius, categories, paging, settings in localStorage), item detail, Leaflet map with List/Map toggle, responsive layout and contrast fixes (`--blue-d` fill, `--blue-t` text). Verified in a real browser against the real API at 360, 390, 820 and 1440 px: no horizontal scroll, no console errors, all tap targets at least 44 px.
 - 49 backend tests and 23 frontend tests pass; build and lint clean.
+- `npm test` (in `src/FunFinder.Web`) now runs web unit, backend (`dotnet test`) and 12 Playwright end-to-end tests (`src/e2e`), and exits non-zero if any suite fails. Playwright Test added to `TECH_STACK.md`; documented in `AGENTS.md`. Verified: all three suites pass (exit 0), and a failing e2e suite makes it exit 1.
 - (earlier) 43 backend tests pass against a dedicated SQL Server database `FunFinder_Test` (recreated on each run; override with `FUNFINDER_TEST_CONNECTION`).
 
 ## Next
@@ -61,4 +62,5 @@ Still unresolved (full list with timing in `plan.md` → Open Items):
 - Design notes for later tasks: search pulls at most 2000 nearest candidates from SQL, then ranks and pages in memory (revisit in T20). Event with no end time counts as an instant at its start. OpenStreetMap `24:00` and other unsupported opening-hours syntax is treated as unknown (T16 should extend the parser). `ApiFactory` uses the `Testing` environment so Development seeding does not touch the test DB.
 
 - M1 caveats: not yet done as part of T12/T42 — an automated accessibility audit (axe) and a screen reader pass; map tiles showed grey in a headless screenshot (pins and attribution rendered; not confirmed with a normal browser). Emoji icons remain placeholders. The header has no search box or Saved/Submit/Account links yet (those arrive with M3/M5); the hero text is simple. Card save/thumbs/"why" are not shown until M3/M4.
-- Playwright is not a project dependency; screenshots were taken with the machine's existing npx cache.
+
+- Issues found while adding E2E (not fixed, out of scope): (1) `UseHttpsRedirection` logs "Failed to determine the https port" when the API runs on the http profile; only redirect when an HTTPS port is configured. (2) Development logging prints every EF SQL command at Information level, which is very noisy; raise `Microsoft.EntityFrameworkCore.Database.Command` to Warning. (3) E2E is Chromium only (NFR-3 also lists Safari, Firefox, Edge) and the typed-place lookup is mocked, so the real Nominatim path is untested. (4) No CI yet (T44), so `npm test` only runs locally. (5) E2E depends on the Development sample data seeded by the API.

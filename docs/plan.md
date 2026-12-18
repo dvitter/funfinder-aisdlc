@@ -44,6 +44,7 @@ funfinder-aisdlc/
     │   ├── Unit/                      # ranker, affinity, time-window and opening-hours, dedup, validators
     │   ├── Ingestion/                 # source adapter tests against recorded fixtures
     │   └── Fixtures/                  # recorded third-party API responses and test data builders
+    ├── e2e/                           # Playwright end-to-end tests (own package.json)
     └── FunFinder.Web/                 # React + TypeScript SPA (Vite)
         ├── src/
         │   ├── api/                   # the single typed API client
@@ -61,7 +62,7 @@ funfinder-aisdlc/
 - **One backend test project**, `src/FunFinder.Api.Tests`, covers both the Web API (integration tests through HTTP) and the backend logic (unit tests). Folders keep the two kinds apart. Run all with `dotnet test`. If it grows large, split into `FunFinder.Api.IntegrationTests` and `FunFinder.Api.UnitTests` and record the change here.
 - **One backend project for the MVP.** Folders mark the boundaries (Endpoints → Search/Ranking/Domain → Data). The `Ranking/` folder stays free of EF Core and HTTP types so it can be unit-tested and moved into its own project later if needed.
 - Integration tests use a dedicated local SQL Server test database with migrations applied (spatial behavior must match production). No test calls a live third-party API.
-- Frontend tests live beside the components they test, not in a separate project. End-to-end tests (post-M3) will go in `src/e2e/` once a tool is approved.
+- Frontend tests live beside the components they test, not in a separate project. End-to-end tests live in `src/e2e/` (Playwright Test, approved 2026-12-18; brought forward from post-M3).
 
 ## Milestones
 | # | Milestone | Covers | Done When |
@@ -138,9 +139,9 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - **API integration tests** (`Microsoft.AspNetCore.Mvc.Testing`) against SQL Server (a local test database with migrations applied, since spatial behavior must match production). Cover every endpoint's success, validation failure and authorization failure.
 - **Source adapter tests** run against recorded fixtures only; no tests call live third-party APIs.
 - **Frontend tests (Vitest + React Testing Library)** for components and hooks, with the API client mocked.
-- **End-to-end smoke test** of the first-visit flow and the sign-in-and-feedback flow, added once M3 is done (tool to be proposed and recorded in `TECH_STACK.md` before use).
+- **End-to-end tests (Playwright, `src/e2e`)** run against a real API and database. The Discover flows (location, radius, categories, detail, map, responsive no-scroll) exist from M1; the sign-in-and-feedback flow is added in M3.
 - **Evaluation harness (T31)** tracks the personalization success metric and runs on demand.
-- **Definition of done for any task:** `dotnet build -warnaserror`, `dotnet test`, `npm run lint`, `npm test` and `npm run build` pass; new behavior has tests; self-review against [REVIEW.md](REVIEW.md); `STATUS.md` updated.
+- **Definition of done for any task:** `dotnet build -warnaserror`, `npm run lint`, `npm test` (which runs web unit, `dotnet test` and end-to-end) and `npm run build` pass; new behavior has tests; self-review against [REVIEW.md](REVIEW.md); `STATUS.md` updated.
 
 ## Risks & Mitigations
 | Risk | Impact | Mitigation |
@@ -167,12 +168,13 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 | Production hosting, production database and CI service | M6 (T44) | Currently TBD in `TECH_STACK.md`. |
 | ~~UI component library~~ | Decided in T7 | Plain CSS with the BRAND.md tokens (`src/FunFinder.Web/src/styles/`). |
 | Icon set (replacing placeholder emoji), logo mark and favicon | M1, T7 / T12 | Mockups use emoji. Record the icon choice in `TECH_STACK.md`. |
-| End-to-end test tool | After M3 | Needs proposing and recording in `TECH_STACK.md`. |
+| ~~End-to-end test tool~~ | Decided 2026-12-18 | Playwright Test, recorded in `TECH_STACK.md`. |
 | ToS review records for Ticketmaster and OSM | M2, T14 | |
 | Social features and itinerary/routing | After MVP | Deferred by decision. |
 
 ## Decisions Log
 <!-- Date — decision — rationale. -->
+- 2026-12-18 — End-to-end tests with Playwright Test in `src/e2e`, run as part of `npm test` alongside web unit and backend tests (one command, fails if any suite fails) — owner asked for a single test command covering unit and end-to-end; brought forward from post-M3.
 - 2026-12-18 — No UI component library; plain CSS with BRAND.md tokens as custom properties — the UI is small, the mockup is custom, and it adds no dependency.
 - 2026-12-18 — Anonymous settings (place, radius, window, categories) live in browser `localStorage` only — satisfies FR-2 persistence and keeps location off the server (FR-27).
 - 2026-12-18 — Single `Item` table for events and sights — shared search, ranking and moderation path.

@@ -43,6 +43,7 @@ The two are built, tested, and deployed independently and communicate only throu
 | React Testing Library | latest stable | Component testing |
 | ESLint + Prettier | latest stable | Lint and format |
 | Leaflet + react-leaflet | latest stable | Map display (OpenStreetMap tiles, with attribution) |
+| Playwright Test (`@playwright/test`, in `src/e2e`) | 1.66 | End-to-end tests (Chromium) against a real API and database. Approved 2026-12-18. |
 
 > **UI:** no component library. Plain CSS with the [BRAND.md](BRAND.md) tokens as custom properties (`src/FunFinder.Web/src/styles/tokens.css`). Decided in T7.
 > **Icons:** emoji placeholders remain (with `aria-hidden` and text labels). An icon set is still to be chosen (T12/T42).
@@ -76,7 +77,9 @@ The two are built, tested, and deployed independently and communicate only throu
 | Build (API) | .NET SDK | `dotnet build` |
 | Build (Web) | Vite | `npm run build` |
 | Test (API) | xUnit via `dotnet test` | `dotnet test` |
-| Test (Web) | Vitest | `npm test` |
+| Test (Web unit) | Vitest | `npm run test:unit` |
+| Test (E2E) | Playwright Test | `npm run test:e2e` (from `src/FunFinder.Web`) or `npm test` in `src/e2e` |
+| Test (all) | Node runner `src/FunFinder.Web/scripts/test-all.mjs` | `npm test` (from `src/FunFinder.Web`): runs web unit, `dotnet test` and E2E; fails if any fails |
 | Lint (API) | .NET analyzers (warnings as errors) | `dotnet build -warnaserror` |
 | Lint (Web) | ESLint | `npm run lint` |
 | Format (API) | `dotnet format` | `dotnet format` |
@@ -94,6 +97,7 @@ Web commands run from `src/FunFinder.Web/`; API commands run from the repo root.
   - `src/FunFinder.Api/` — ASP.NET Core Web API project
   - `src/FunFinder.Api.Tests/` — xUnit backend test project: `Integration/` (Web API tests), `Unit/` (ranking and other logic), `Ingestion/` (adapter fixture tests), `Fixtures/`
   - `src/FunFinder.Web/` — React + TypeScript app (Vite); frontend tests sit beside the code
+  - `src/e2e/` — Playwright end-to-end tests. Starts its own API (port 5131) and Vite server (port 5273) against database `FunFinder_E2E`, recreated each run; never touches dev data or a running dev server
   - `docs/` — project documents
   - Full tree and rationale: [plan.md](plan.md#project-structure)
 - C#: nullable reference types enabled; PascalCase for types and members, `I` prefix for interfaces, `Async` suffix for async methods; follow `.editorconfig`.

@@ -8,8 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run",
-    "format": "prettier --write src"
+    "test": "node scripts/test-all.mjs",
+    "format": "prettier --write src",
+    "test:unit": "vitest run",
+    "test:e2e": "npm --prefix ../e2e test"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
