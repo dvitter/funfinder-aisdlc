@@ -1,0 +1,36 @@
+/* BRAND.md color, type, shape and spacing tokens. Names match the mockup. */
+:root {
+  --nav: #131921;
+  --nav2: #232f3e;
+  --bg: #f0f2f5;
+  --card: #fff;
+  --ink: #1c1e21;
+  --mut: #65676b;
+  --line: #dddfe2;
+  --blue: #1877f2;
+  --blue-d: #166fe5; /* fill for buttons with white text (about 4.7:1) */
+  --blue-t: #0a58ca; /* text-safe blue, also on --blue-l */
+  --blue-l: #e7f3ff;
+  --link: #007185;
+  --cta: #ffd814;
+  --cta-b: #fcd200;
+  --star: #ff9900;
+  --success: #0a7d2c;
+  --favorite: #e41e3f;
+
+  --radius-card: 8px;
+  --radius-btn: 6px;
+  --radius-pill: 20px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 12%);
+  --gap: 12px;
+  --pad: 16px;
+  --max-width: 1240px;
+  --font: system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gap: 10px;
+    --pad: 10px;
+  }
+}

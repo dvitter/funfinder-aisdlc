@@ -26,3 +26,9 @@
 11. Asked CC to create the .gitignore for me
 12. Reviewed the mockups and asked CC to "take mockup-3 and create mockup-4 with a more professional color palette and also make this mobile friendly."
 13. Asked "update the plans and specs files to document the mockup style decisions and create a /docs/BRAND.md file to capture the style and branding for this mockup."
+14. Requested a project folder structure in the plan.md and made tweaks to web project name.
+15. Did a /clear (clear context) and asked "implement the plan.md" and build the project 
+    Started 1:48pm
+    Note: it stopped after T2 (1:50pm) and I had to start SQL Server and ask it to continue
+    Finished at 2:04pm (for review and next ingesting external data)
+16. Created via CC project skills to /run-funfinder and /stop-funfinder to save me a lot of typing

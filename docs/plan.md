@@ -78,18 +78,18 @@ funfinder-aisdlc/
 Small, independently verifiable tasks. Each is done only when build, lint and tests pass (commands in [TECH_STACK.md](TECH_STACK.md)).
 
 ### M1 — Walking skeleton and anonymous discovery
-- [ ] **T1** — Scaffold the repo layout in [Project Structure](#project-structure): `FunFinder.sln`, `src/FunFinder.Api` (with the folders listed), `src/FunFinder.Api.Tests` (xUnit, `Microsoft.AspNetCore.Mvc.Testing`, with `Integration/`, `Unit/`, `Ingestion/`, `Fixtures/` and one passing smoke test for each of unit and integration), `src/FunFinder.Web/` (Vite + React + TS strict), `.editorconfig`, analyzers with warnings as errors, ESLint/Prettier. Fill in the Build/Test/Lint commands in `AGENTS.md`. _(NFR-11, NFR-12)_
-- [ ] **T2** — API foundations: health endpoint, `ProblemDetails`, OpenAPI document, CORS for frontend origin, structured logging with request IDs, connection string via user-secrets. _(NFR-9, NFR-12)_
-- [ ] **T3** — EF Core + NetTopologySuite setup. Entities `Item`, `Category`, `Source` with spatial index and time indexes. First migration. Seed categories (the 8) and a development dataset of items. _(FR-4, FR-5)_
-- [ ] **T4** — `GET /api/categories` and `GET /api/items/{id}`. _(FR-5, FR-6)_
-- [ ] **T5** — `GET /api/items` search: radius filter via spatial query, time-window overlap for events and opening hours for sights, category filter, paging, distance in result. Integration tests including boundary cases (just inside and outside radius and window). _(FR-2, FR-3, FR-4, FR-5)_
-- [ ] **T6** — Baseline ranker (time fit, proximity, popularity), pure and unit-tested; used for anonymous results. _(FR-8)_
-- [ ] **T7** — Frontend shell: React Router, TanStack Query, the single typed API client generated from or checked against OpenAPI. Implement the [BRAND.md](BRAND.md) color, type, radius and spacing tokens as CSS custom properties, and the shared header, sub-nav and footer. Decide the UI component library (or plain CSS) here and record it in `TECH_STACK.md`. _(NFR-12, NFR-3)_
-- [ ] **T8** — Location control: browser geolocation, typed-place geocoding via Nominatim (proxied through the API with caching and a User-Agent, to respect the usage policy), graceful denial. Location kept client-side only. _(FR-1, FR-27)_
-- [ ] **T9** — Discover page: radius control, time-window presets and custom range, category chips, result cards, paging; persisted settings in local storage. Follow the layout of [mockup 4](mockups/mockup-4-professional-cards.html) (filter sidebar, result bar, equal-height card grid, sideways-scrolling filter rows on phones). _(FR-2, FR-3, FR-4, FR-5, FR-8)_
-- [ ] **T10** — Item detail page with source attribution and outbound link. _(FR-6)_
-- [ ] **T11** — Map view (Leaflet, OSM tiles with attribution) and list/map toggle. _(FR-7)_
-- [ ] **T12** — Responsive layout checks from 360 px up (also at 390, 820 and 1440 px, with no horizontal page scroll); baseline accessibility pass (keyboard, labels, focus rings, 44 px tap targets, contrast). Apply the contrast fixes listed in [BRAND.md](BRAND.md) (darker blue for white-on-blue and blue-on-pale-blue). _(NFR-3, NFR-4)_
+- [x] **T1** — Scaffold the repo layout in [Project Structure](#project-structure): `FunFinder.sln`, `src/FunFinder.Api` (with the folders listed), `src/FunFinder.Api.Tests` (xUnit, `Microsoft.AspNetCore.Mvc.Testing`, with `Integration/`, `Unit/`, `Ingestion/`, `Fixtures/` and one passing smoke test for each of unit and integration), `src/FunFinder.Web/` (Vite + React + TS strict), `.editorconfig`, analyzers with warnings as errors, ESLint/Prettier. Fill in the Build/Test/Lint commands in `AGENTS.md`. _(NFR-11, NFR-12)_
+- [x] **T2** — API foundations: health endpoint, `ProblemDetails`, OpenAPI document, CORS for frontend origin, structured logging with request IDs, connection string via user-secrets. _(NFR-9, NFR-12)_
+- [x] **T3** — EF Core + NetTopologySuite setup. Entities `Item`, `Category`, `Source` with spatial index and time indexes. First migration. Seed categories (the 8) and a development dataset of items. _(FR-4, FR-5)_
+- [x] **T4** — `GET /api/categories` and `GET /api/items/{id}`. _(FR-5, FR-6)_
+- [x] **T5** — `GET /api/items` search: radius filter via spatial query, time-window overlap for events and opening hours for sights, category filter, paging, distance in result. Integration tests including boundary cases (just inside and outside radius and window). _(FR-2, FR-3, FR-4, FR-5)_
+- [x] **T6** — Baseline ranker (time fit, proximity, popularity), pure and unit-tested; used for anonymous results. _(FR-8)_
+- [x] **T7** — Frontend shell: React Router, TanStack Query, the single typed API client generated from or checked against OpenAPI. Implement the [BRAND.md](BRAND.md) color, type, radius and spacing tokens as CSS custom properties, and the shared header, sub-nav and footer. Decide the UI component library (or plain CSS) here and record it in `TECH_STACK.md`. _(NFR-12, NFR-3)_
+- [x] **T8** — Location control: browser geolocation, typed-place geocoding via Nominatim (proxied through the API with caching and a User-Agent, to respect the usage policy), graceful denial. Location kept client-side only. _(FR-1, FR-27)_
+- [x] **T9** — Discover page: radius control, time-window presets and custom range, category chips, result cards, paging; persisted settings in local storage. Follow the layout of [mockup 4](mockups/mockup-4-professional-cards.html) (filter sidebar, result bar, equal-height card grid, sideways-scrolling filter rows on phones). _(FR-2, FR-3, FR-4, FR-5, FR-8)_
+- [x] **T10** — Item detail page with source attribution and outbound link. _(FR-6)_
+- [x] **T11** — Map view (Leaflet, OSM tiles with attribution) and list/map toggle. _(FR-7)_
+- [x] **T12** — Responsive layout checks from 360 px up (also at 390, 820 and 1440 px, with no horizontal page scroll); baseline accessibility pass (keyboard, labels, focus rings, 44 px tap targets, contrast). Apply the contrast fixes listed in [BRAND.md](BRAND.md) (darker blue for white-on-blue and blue-on-pale-blue). _(NFR-3, NFR-4)_
 
 ### M2 — Real data ingestion
 - [ ] **T13** — `IItemSource` interface, normalized item model, shared upsert, expiry of past events, and `IngestionRun` recording. _(FR-18, NFR-10)_
@@ -165,7 +165,7 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 | Hosted geocoding and tile provider | Before M6 launch (T44) | Public Nominatim and OSM tiles are not suitable for production load. |
 | Anonymous local personalization (remember category choices on the device) | M1, T9 | Default: allowed, in local storage only. |
 | Production hosting, production database and CI service | M6 (T44) | Currently TBD in `TECH_STACK.md`. |
-| UI component library | M1, T7 (or skip and use plain CSS) | Not yet chosen. Must reproduce the [BRAND.md](BRAND.md) tokens. |
+| ~~UI component library~~ | Decided in T7 | Plain CSS with the BRAND.md tokens (`src/FunFinder.Web/src/styles/`). |
 | Icon set (replacing placeholder emoji), logo mark and favicon | M1, T7 / T12 | Mockups use emoji. Record the icon choice in `TECH_STACK.md`. |
 | End-to-end test tool | After M3 | Needs proposing and recording in `TECH_STACK.md`. |
 | ToS review records for Ticketmaster and OSM | M2, T14 | |
@@ -173,6 +173,8 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 
 ## Decisions Log
 <!-- Date — decision — rationale. -->
+- 2026-12-18 — No UI component library; plain CSS with BRAND.md tokens as custom properties — the UI is small, the mockup is custom, and it adds no dependency.
+- 2026-12-18 — Anonymous settings (place, radius, window, categories) live in browser `localStorage` only — satisfies FR-2 persistence and keeps location off the server (FR-27).
 - 2026-12-18 — Single `Item` table for events and sights — shared search, ranking and moderation path.
 - 2026-12-18 — SQL does filtering, a pure C# ranker does scoring — indexed queries and unit-testable ranking.
 - 2026-12-18 — Eventbrite deferred to post-MVP unless API access is confirmed — restricted public search; avoids blocking M2.

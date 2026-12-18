@@ -44,7 +44,10 @@ The two are built, tested, and deployed independently and communicate only throu
 | ESLint + Prettier | latest stable | Lint and format |
 | Leaflet + react-leaflet | latest stable | Map display (OpenStreetMap tiles, with attribution) |
 
-> UI component library is not yet chosen. Record it here once decided.
+> **UI:** no component library. Plain CSS with the [BRAND.md](BRAND.md) tokens as custom properties (`src/FunFinder.Web/src/styles/tokens.css`). Decided in T7.
+> **Icons:** emoji placeholders remain (with `aria-hidden` and text labels). An icon set is still to be chosen (T12/T42).
+> **API types:** hand-written in `src/api/client.ts` and kept in step with the API; generating them from OpenAPI is not done yet.
+> **Dev:** the Vite dev server proxies `/api` to `http://localhost:5031` (the API's `http` launch profile). Set `VITE_API_URL` for other setups.
 
 ### External services
 | Name | Purpose | Notes |
@@ -52,7 +55,7 @@ The two are built, tested, and deployed independently and communicate only throu
 | Ticketmaster Discovery API | Event ingestion | Respect rate limits and attribution |
 | OpenStreetMap / Overpass API | Sights and venues ingestion | ODbL attribution required |
 | Eventbrite API | Event ingestion | Access is restricted; confirm before building |
-| Nominatim (OSM) | Geocoding | Public instance has strict usage limits; plan a hosted option before launch |
+| Nominatim (OSM) | Geocoding | Public instance has strict usage limits; plan a hosted option before launch. Proxied by `GET /api/geocode` (cached 1 day, 1 call/s, generic User-Agent, query text never logged). Config: `Geocoding:BaseUrl`, `Geocoding:UserAgent`. |
 
 ## Database
 - **SQL Server 2022**, hosted locally in the development environment.

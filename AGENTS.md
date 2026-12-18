@@ -29,6 +29,6 @@ Read these before starting work, in this order:
 
 ## Build / Test Commands
 <!-- Fill in once the stack is chosen; keep in sync with TECH_STACK.md. -->
-- Build:
-- Test:
-- Lint:
+- Build: `dotnet build -warnaserror` (repo root); `npm run build` (in `src/FunFinder.Web`)
+- Test: `dotnet test` (repo root); `npm test` (in `src/FunFinder.Web`)
+- Lint: `dotnet build -warnaserror` (repo root); `npm run lint` (in `src/FunFinder.Web`)

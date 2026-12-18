@@ -3,7 +3,7 @@
 > Living snapshot of progress. Update at the end of every work session.
 
 **Last updated:** 2026-12-18
-**Current milestone:** M1 (not started)
+**Current milestone:** M1 (all M1 tasks T1–T12 implemented; awaiting owner review)
 
 ## Done
 - Created initial `docs/intent.md` (human-authored).
@@ -19,13 +19,23 @@
 - Documented the planned folder structure in `plan.md` (Project Structure), including a single backend test project `src/FunFinder.Api.Tests` with `Integration/`, `Unit/`, `Ingestion/` and `Fixtures/` folders. Updated T1 and the layout in `TECH_STACK.md` to match. API, tests and web app all live under `src/` (`src/FunFinder.Api`, `src/FunFinder.Api.Tests`, `src/FunFinder.Web`).
 
 ## In Progress
-- Owner review of `spec.md` and `plan.md`.
+- M1 started on the owner's instruction (`spec.md`/`plan.md` not formally approved yet).
+- T1 done: solution, API, test project and Vite web app scaffolded; lint/test/build gates pass.
+- T2 done: `/api/health`, `ProblemDetails`, OpenAPI (dev), CORS, JSON logs with `X-Request-Id` request IDs, connection string in user-secrets.
+- T3 done: EF Core + NetTopologySuite; `Item`, `Category`, `Source`; `InitialCreate` migration (with a `SPATIAL INDEX` on `Items.Location`, added by raw SQL because EF has no SQL Server spatial-index API); 8 categories seeded; Development startup migrates and seeds sample items (Chicago, New York, Austin).
+- T4 done: `GET /api/categories`, `GET /api/items/{id}` (approved items only).
+- T5 done: `GET /api/items` (radius via `STDistance`, event window overlap inclusive at both ends, sight opening hours in the item's time zone, category filter, paging, validation as `ValidationProblem`). Sights with unknown or unparseable hours are shown with `openStatus: "unknown"`.
+- T6 done: pure `Ranker` (time fit, proximity, popularity) with configurable `RankingWeights` (`Ranking` config section).
+- T8 done: `GET /api/geocode` (Nominatim proxy) plus `LocationControl` (geolocation, typed place, denial message).
+- T7, T9–T12 done: frontend shell (React Router, TanStack Query, single API client, BRAND tokens, header/sub-nav/footer), Discover page (time presets and custom range, radius, categories, paging, settings in localStorage), item detail, Leaflet map with List/Map toggle, responsive layout and contrast fixes (`--blue-d` fill, `--blue-t` text). Verified in a real browser against the real API at 360, 390, 820 and 1440 px: no horizontal scroll, no console errors, all tap targets at least 44 px.
+- 49 backend tests and 23 frontend tests pass; build and lint clean.
+- (earlier) 43 backend tests pass against a dedicated SQL Server database `FunFinder_Test` (recreated on each run; override with `FUNFINDER_TEST_CONNECTION`).
 
 ## Next
-- Start M1 with T1 (scaffold repo layout, tooling, and fill in the Build/Test/Lint commands in `AGENTS.md`) once the owner approves the plan.
+- Owner review of M1, then M2 (T13 onward: ingestion). Commit the work (nothing is committed yet).
 
 ## Blockers
-- None for M1.
+- None.
 
 ## Open Items
 Still unresolved (full list with timing in `plan.md` → Open Items):
@@ -33,7 +43,6 @@ Still unresolved (full list with timing in `plan.md` → Open Items):
 - **Hosted geocoder and tile provider:** the public Nominatim and OSM tile servers are not suitable for production load. Needed before launch (T44).
 - **Anonymous local personalization:** whether to remember category choices on the device. Default is local storage only (T9).
 - **Production hosting, production database and CI service:** TBD (T44).
-- **UI component library:** not chosen (T7). Must reproduce the `BRAND.md` tokens.
 - **Icon set, logo mark and favicon:** mockups use emoji placeholders (T7/T12).
 - **Mockup contrast shortfalls:** white on `#1877f2` and blue on pale blue are under 4.5:1; fix at build time per `BRAND.md` (T12, T42).
 - **End-to-end test tool:** to be proposed after M3.
@@ -46,5 +55,10 @@ Still unresolved (full list with timing in `plan.md` → Open Items):
 - `spec.md` and `plan.md` are drafts awaiting owner approval. Assumptions made to fill gaps: "open" means events by start/end time and sights by opening hours, both overlapping the user's free window; web scraping is post-MVP (FR-24, Could); Eventbrite deferred unless access is confirmed; geocoding is proxied and cached through the API.
 - UI work: read `docs/BRAND.md` first and use `docs/mockups/mockup-4-professional-cards.html` as the visual reference. Playwright Chromium is installed locally (outside the repo) for screenshots; `npx playwright screenshot` works, and the Playwright MCP server only loads after a session restart.
 - Nothing from this session is committed yet (`.gitignore`, `.mcp.json`, mockups, BRAND.md and doc edits).
-- No application code has been written yet.
-- Build/Test/Lint commands in `AGENTS.md` are blank; the real commands are in `TECH_STACK.md`. T1 fills them in.
+- Environment: .NET SDK 11 is installed (no SDK 10); it builds `net10.0` and the 10.0 runtime is present.
+- The Vite template defaulted to oxlint and TypeScript 7; both were replaced (ESLint, TypeScript 5.x) to match `TECH_STACK.md`.
+
+- Design notes for later tasks: search pulls at most 2000 nearest candidates from SQL, then ranks and pages in memory (revisit in T20). Event with no end time counts as an instant at its start. OpenStreetMap `24:00` and other unsupported opening-hours syntax is treated as unknown (T16 should extend the parser). `ApiFactory` uses the `Testing` environment so Development seeding does not touch the test DB.
+
+- M1 caveats: not yet done as part of T12/T42 — an automated accessibility audit (axe) and a screen reader pass; map tiles showed grey in a headless screenshot (pins and attribution rendered; not confirmed with a normal browser). Emoji icons remain placeholders. The header has no search box or Saved/Submit/Account links yet (those arrive with M3/M5); the hero text is simple. Card save/thumbs/"why" are not shown until M3/M4.
+- Playwright is not a project dependency; screenshots were taken with the machine's existing npx cache.
