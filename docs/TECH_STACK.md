@@ -1,0 +1,104 @@
+# Tech Stack
+
+> Approved languages, frameworks, and tools. Agents must not introduce dependencies outside this list without recording the change here.
+
+## Architecture Overview
+FunFinder is a two-tier web application:
+
+- **Backend API** — a C# ASP.NET Core Web API on .NET 10, exposing a JSON/HTTP REST interface.
+- **Frontend** — a React single-page application (SPA) that consumes the API over HTTPS.
+
+The two are built, tested, and deployed independently and communicate only through the API contract.
+
+## Languages & Runtimes
+| Name | Version | Purpose |
+|------|---------|---------|
+| C# | 14 (ships with .NET 10) | Backend API |
+| .NET | 10 (LTS) | Backend runtime and SDK |
+| TypeScript | 5.x | Frontend language (strict mode) |
+| Node.js | 22 LTS or later | Frontend tooling and build |
+
+## Frameworks & Libraries
+### Backend
+| Name | Version | Purpose |
+|------|---------|---------|
+| ASP.NET Core Web API | 10 | HTTP API (controllers or minimal APIs) |
+| Entity Framework Core | 10 | Data access / ORM |
+| Microsoft.EntityFrameworkCore.SqlServer | 10 | EF Core provider for SQL Server |
+| Microsoft.EntityFrameworkCore.Design / `dotnet-ef` tool | 10 | Migrations |
+| Microsoft.AspNetCore.OpenApi | 10 | OpenAPI document generation |
+| ASP.NET Core Identity (Microsoft.AspNetCore.Identity.EntityFrameworkCore) | 10 | Authentication, users and roles |
+| Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite | 10 | Spatial (`geography`) types and radius queries |
+| xUnit | latest 2.x/3.x | Unit and integration tests |
+| Microsoft.AspNetCore.Mvc.Testing | 10 | In-process API integration tests |
+
+### Frontend
+| Name | Version | Purpose |
+|------|---------|---------|
+| React | 19.x | UI library |
+| Vite | latest stable | Dev server and bundler |
+| React Router | latest stable | Client-side routing |
+| TanStack Query | latest stable | Server-state fetching and caching |
+| Vitest | latest stable | Unit/component tests |
+| React Testing Library | latest stable | Component testing |
+| ESLint + Prettier | latest stable | Lint and format |
+| Leaflet + react-leaflet | latest stable | Map display (OpenStreetMap tiles, with attribution) |
+
+> UI component library is not yet chosen. Record it here once decided.
+
+### External services
+| Name | Purpose | Notes |
+|------|---------|-------|
+| Ticketmaster Discovery API | Event ingestion | Respect rate limits and attribution |
+| OpenStreetMap / Overpass API | Sights and venues ingestion | ODbL attribution required |
+| Eventbrite API | Event ingestion | Access is restricted; confirm before building |
+| Nominatim (OSM) | Geocoding | Public instance has strict usage limits; plan a hosted option before launch |
+
+## Database
+- **SQL Server 2022**, hosted locally in the development environment.
+- Accessed only through EF Core (`Microsoft.EntityFrameworkCore.SqlServer`); schema changes via EF Core migrations checked into the repo.
+- The connection string lives in user-secrets or environment variables (key `ConnectionStrings:DefaultConnection`), never in committed files.
+- Production database hosting is TBD.
+
+## Infrastructure & Hosting
+- Backend API runs as a containerized or app-service-hosted ASP.NET Core app (host TBD).
+- Frontend is built to static assets and served from static hosting or a CDN (host TBD).
+- The API enables CORS for the frontend origin only.
+- Configuration via `appsettings.json` and environment variables; secrets via user-secrets locally and a secret store in deployed environments. Never commit secrets.
+
+## Tooling
+<!-- Build, lint, format, test, CI/CD. -->
+| Concern | Tool | Command |
+|---------|------|---------|
+| Build (API) | .NET SDK | `dotnet build` |
+| Build (Web) | Vite | `npm run build` |
+| Test (API) | xUnit via `dotnet test` | `dotnet test` |
+| Test (Web) | Vitest | `npm test` |
+| Lint (API) | .NET analyzers (warnings as errors) | `dotnet build -warnaserror` |
+| Lint (Web) | ESLint | `npm run lint` |
+| Format (API) | `dotnet format` | `dotnet format` |
+| Format (Web) | Prettier | `npm run format` |
+| Migrations | EF Core tools | `dotnet ef migrations add <Name>` / `dotnet ef database update` |
+| Run (API) | .NET SDK | `dotnet run --project src/FunFinder.Api` |
+| Run (Web) | Vite | `npm run dev` |
+
+## Conventions
+<!-- Code style, naming, folder layout. -->
+- Proposed repository layout:
+  - `src/FunFinder.Api/` — ASP.NET Core Web API project
+  - `tests/FunFinder.Api.Tests/` — backend tests
+  - `web/` — React + TypeScript app (Vite)
+  - `docs/` — project documents
+- C#: nullable reference types enabled; PascalCase for types and members, `I` prefix for interfaces, `Async` suffix for async methods; follow `.editorconfig`.
+- API: RESTful, JSON, camelCase property names; plural-noun routes (e.g. `/api/events`); standard HTTP status codes; `ProblemDetails` for errors; documented via OpenAPI.
+- React: function components and hooks only; one component per file, PascalCase filenames; TypeScript `strict` on; no `any` without justification.
+- Frontend API access goes through a single typed API client module, not ad hoc `fetch` calls in components.
+- Every behavior change ships with tests.
+
+## Rationale
+- **.NET 10 / C#**: long-term-support runtime with strong performance, tooling, and a mature web API framework.
+- **React + TypeScript**: large ecosystem, component model suited to an interactive discovery UI, and type safety shared in spirit with the C# backend.
+- **Separate SPA and API**: lets each tier be developed, tested, scaled, and deployed independently, and keeps the API reusable by future clients.
+- **Vite over Create React App**: CRA is deprecated; Vite is the current standard for fast builds and dev server.
+- **SQL Server 2022 + EF Core**: relational store with first-class .NET support; running it locally keeps development simple and offline-capable.
+- Alternatives not chosen: Blazor (team wants React), Next.js (SSR not required by the spec at this time).
