@@ -10,6 +10,7 @@ Read these before starting work, in this order:
 4. [docs/TECH_STACK.md](docs/TECH_STACK.md) — approved tools and conventions
 5. [docs/STATUS.md](docs/STATUS.md) — current progress and next steps
 6. [docs/REVIEW.md](docs/REVIEW.md) — review checklist and log
+7. [docs/BRAND.md](docs/BRAND.md) — visual style and branding (read before any UI work)
 
 ## Workflow
 1. Read `STATUS.md` to find the current task.

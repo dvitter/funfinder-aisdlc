@@ -104,6 +104,15 @@ Traced to the Success Criteria in [intent.md](intent.md).
 - **Submit item.**
 - **Moderation queue** (moderator only).
 
+### Visual design
+Style and branding are defined in [BRAND.md](BRAND.md); the reference mockup is [mockups/mockup-4-professional-cards.html](mockups/mockup-4-professional-cards.html) (screenshots beside it). Summary of the decisions:
+- **Look:** professional and information-dense, with a Facebook-like light canvas, white rounded cards and blue selected states, and an Amazon-like dark navy header, orange brand accent, yellow primary button and filter sidebar. No bright gradients or saturated fills.
+- **Home / Discover layout:** header with a persistent location block and search; a sub-navigation strip with the time presets; a left filter sidebar (time window, radius, location, categories with counts); a result bar with count, sort and List/Map toggle; a card grid of results (3 columns desktop, 2 tablet, 1 phone).
+- **Result card contents** (FR-4, FR-6, FR-11, FR-12, FR-17): category badge, title, time or "Open until…", distance, source link and attribution, save heart, thumbs up/down, optional "why recommended" tag, and a "View details" button.
+- **Responsive (NFR-3):** verified in the mockup at 390, 820 and 1440 px, with no horizontal page scroll. On phones the time and category filters become sideways-scrolling rows.
+- **Accessibility (NFR-4):** the mockup colors have known contrast shortfalls (white on `#1877f2`, blue on pale blue). BRAND.md lists the fixes to apply in the build.
+- Mockups 1–3 in [mockups/](mockups/) were exploratory and are superseded by mockup 4.
+
 ### API contract (draft)
 Base path `/api`. JSON, camelCase. Errors as `ProblemDetails`. Final shapes are published in the OpenAPI document.
 
@@ -174,3 +183,4 @@ Spatial and time queries need indexes on location and on startsAt/endsAt.
 | 2026-12-18 | Radius queries: SQL Server `geography` type with spatial index via EF Core NetTopologySuite. |
 | 2026-12-18 | Initial categories: the eight listed in the Data Model. |
 | 2026-12-18 | Social features and itinerary/routing: neither in the MVP; revisit later. |
+| 2026-12-18 | Visual style: professional card-grid look inspired by Facebook and Amazon (navy header, blue selected states, orange accent, yellow primary button, pale tints). Reference: mockup 4; details in [BRAND.md](BRAND.md). |

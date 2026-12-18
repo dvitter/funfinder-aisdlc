@@ -38,12 +38,12 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [ ] **T4** — `GET /api/categories` and `GET /api/items/{id}`. _(FR-5, FR-6)_
 - [ ] **T5** — `GET /api/items` search: radius filter via spatial query, time-window overlap for events and opening hours for sights, category filter, paging, distance in result. Integration tests including boundary cases (just inside and outside radius and window). _(FR-2, FR-3, FR-4, FR-5)_
 - [ ] **T6** — Baseline ranker (time fit, proximity, popularity), pure and unit-tested; used for anonymous results. _(FR-8)_
-- [ ] **T7** — Frontend shell: React Router, TanStack Query, the single typed API client generated from or checked against OpenAPI. _(NFR-12)_
+- [ ] **T7** — Frontend shell: React Router, TanStack Query, the single typed API client generated from or checked against OpenAPI. Implement the [BRAND.md](BRAND.md) color, type, radius and spacing tokens as CSS custom properties, and the shared header, sub-nav and footer. Decide the UI component library (or plain CSS) here and record it in `TECH_STACK.md`. _(NFR-12, NFR-3)_
 - [ ] **T8** — Location control: browser geolocation, typed-place geocoding via Nominatim (proxied through the API with caching and a User-Agent, to respect the usage policy), graceful denial. Location kept client-side only. _(FR-1, FR-27)_
-- [ ] **T9** — Discover page: radius control, time-window presets and custom range, category chips, result cards, paging; persisted settings in local storage. _(FR-2, FR-3, FR-4, FR-5, FR-8)_
+- [ ] **T9** — Discover page: radius control, time-window presets and custom range, category chips, result cards, paging; persisted settings in local storage. Follow the layout of [mockup 4](mockups/mockup-4-professional-cards.html) (filter sidebar, result bar, equal-height card grid, sideways-scrolling filter rows on phones). _(FR-2, FR-3, FR-4, FR-5, FR-8)_
 - [ ] **T10** — Item detail page with source attribution and outbound link. _(FR-6)_
 - [ ] **T11** — Map view (Leaflet, OSM tiles with attribution) and list/map toggle. _(FR-7)_
-- [ ] **T12** — Responsive layout checks from 360 px up; baseline accessibility pass (keyboard, labels, contrast). _(NFR-3, NFR-4)_
+- [ ] **T12** — Responsive layout checks from 360 px up (also at 390, 820 and 1440 px, with no horizontal page scroll); baseline accessibility pass (keyboard, labels, focus rings, 44 px tap targets, contrast). Apply the contrast fixes listed in [BRAND.md](BRAND.md) (darker blue for white-on-blue and blue-on-pale-blue). _(NFR-3, NFR-4)_
 
 ### M2 — Real data ingestion
 - [ ] **T13** — `IItemSource` interface, normalized item model, shared upsert, expiry of past events, and `IngestionRun` recording. _(FR-18, NFR-10)_
@@ -83,7 +83,7 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [ ] **T39** — Delete behavior data and delete account, with choice to remove or anonymize submitted content; cascade tests. _(FR-26)_
 - [ ] **T40** — Privacy review: confirm no precise location in storage or server logs; privacy notice and consent handling. _(FR-27, NFR-5)_
 - [ ] **T41** — Security pass: headers, rate limiting on public endpoints, dependency audit, injection/XSS checks. _(NFR-6)_
-- [ ] **T42** — Accessibility audit and fixes against WCAG 2.2 AA on the main flows. _(NFR-4)_
+- [ ] **T42** — Accessibility audit and fixes against WCAG 2.2 AA on the main flows, including a contrast re-check of every [BRAND.md](BRAND.md) token pair in use. _(NFR-4)_
 - [ ] **T43** — Performance testing against the targets (p95 ≤ 500 ms search, first list ≤ 3 s); tune queries, add caching if needed. _(NFR-1, NFR-2)_
 - [ ] **T44** — Deployment: choose hosting, CI pipeline (build, lint, test), secret store, production DB, metrics and health checks. Record in `TECH_STACK.md`. _(NFR-8, NFR-9)_
 
@@ -119,7 +119,8 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 | Hosted geocoding and tile provider | Before M6 launch (T44) | Public Nominatim and OSM tiles are not suitable for production load. |
 | Anonymous local personalization (remember category choices on the device) | M1, T9 | Default: allowed, in local storage only. |
 | Production hosting, production database and CI service | M6 (T44) | Currently TBD in `TECH_STACK.md`. |
-| UI component library | M1, T7 (or skip and use plain CSS) | Not yet chosen. |
+| UI component library | M1, T7 (or skip and use plain CSS) | Not yet chosen. Must reproduce the [BRAND.md](BRAND.md) tokens. |
+| Icon set (replacing placeholder emoji), logo mark and favicon | M1, T7 / T12 | Mockups use emoji. Record the icon choice in `TECH_STACK.md`. |
 | End-to-end test tool | After M3 | Needs proposing and recording in `TECH_STACK.md`. |
 | ToS review records for Ticketmaster and OSM | M2, T14 | |
 | Social features and itinerary/routing | After MVP | Deferred by decision. |
@@ -131,4 +132,7 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 - 2026-12-18 — Eventbrite deferred to post-MVP unless API access is confirmed — restricted public search; avoids blocking M2.
 - 2026-12-18 — Geocoding proxied and cached via the API — respects Nominatim's usage policy and keeps user location off the client's direct third-party calls.
 - 2026-12-18 — Ingestion runs as hosted services inside the API — simplest for MVP; can be split out later if needed.
+- 2026-12-18 — Visual style: professional card grid (Facebook-like light canvas and blue, Amazon-like navy header, orange accent and yellow primary button), after mockup 3 was judged too bright. Mockup 4 is the reference; tokens and rules in [BRAND.md](BRAND.md) — gives the build one agreed look and avoids restyling later.
+- 2026-12-18 — Mockup 4 is responsive (phone, tablet, desktop) and is the layout reference for T9/T12 — mobile was a defect in the first version and should not regress.
+- 2026-12-18 — Known mockup color contrast shortfalls are fixed at build time (T12, T42) via BRAND.md, not by editing the mockup — keeps the mockup as the approved visual reference.
 - 2026-12-18 — Spec decisions (US launch, Identity, Leaflet + Nominatim, `geography` type, 8 categories, trust after 3 approvals) are in the Resolved Decisions table in [spec.md](spec.md).

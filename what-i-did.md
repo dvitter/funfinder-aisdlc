@@ -13,7 +13,7 @@
     /docs/REVIEW.md
     AGENTS.md
 2. Filled in initial intent.md
-3. Asked CC to fill in TECH_STACK.md based on my preferred technologies
+3. Asked CC to fill in TECH_STACK.md based on my preferred technologies (C# .NET 10, React, SQL Server)
 4. Asked CC to interview me to refine and improve intent.mt
 5. Asked CC to read intent.md and fill in specs.md with the requirements and design for the MVP.
 6. Asked CC to interview me to resolve open questions.
@@ -24,4 +24,5 @@
 10. Asked to "make 3 different mockups of the application home page following the specs.md and take a screenshot of each using Playwright and save it beside the HTML. save these mockups in a folder named /docs/mockups/."
     CC installed Chromium to browse/take screenshots
 11. Asked CC to create the .gitignore for me
-12. 
+12. Reviewed the mockups and asked CC to "take mockup-3 and create mockup-4 with a more professional color palette and also make this mobile friendly."
+13. Asked "update the plans and specs files to document the mockup style decisions and create a /docs/BRAND.md file to capture the style and branding for this mockup."
