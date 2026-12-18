@@ -46,7 +46,9 @@
     Can now run tests with just "npm test"
 
 ## Deploy (REVIEW.md)
-18. Code review - pasted in course REVIEW.md starting template
+18. Code review - pasted in course REVIEW.md for a basic starting template
 19. Asked "review branch per /docs/review.md"
 20. Asked to fix all important items and bugs.
-21. Re-ran review again and again until important ones resolved.
+21. Re-ran review again until important ones resolved.
+22. Asked "update the REVIEW.md file to add good code review practices and things to look for like security vulnerabilities with the APIs, redundant or unused code, and poor coding practices."
+23. Re-ran review.md with new checks.
