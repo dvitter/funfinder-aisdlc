@@ -5,7 +5,7 @@
 ## Approach
 Build a thin end-to-end slice first, then add capability in layers. Each milestone leaves the app working and deployable.
 
-**Architecture** (see [TECH_STACK.md](TECH_STACK.md)): a React/TypeScript SPA (`web/`) calls an ASP.NET Core Web API (`src/FunFinder.Api/`) over REST/JSON. The API uses EF Core on SQL Server 2022 with `geography` columns for location. Background ingestion jobs run inside the API host (hosted services) on a schedule.
+**Architecture** (see [TECH_STACK.md](TECH_STACK.md)): a React/TypeScript SPA (`src/FunFinder.Web/`) calls an ASP.NET Core Web API (`src/FunFinder.Api/`) over REST/JSON. The API uses EF Core on SQL Server 2022 with `geography` columns for location. Background ingestion jobs run inside the API host (hosted services) on a schedule.
 
 **Key design decisions**
 - **Single `Item` table for events and sights**, discriminated by type, so search, ranking and moderation share one path.
@@ -16,6 +16,52 @@ Build a thin end-to-end slice first, then add capability in layers. Each milesto
 - **One typed API client** in the frontend; API contract is the OpenAPI document.
 
 **Order of work:** skeleton and discovery → real data → accounts → personalization → contributions and moderation → privacy and hardening.
+
+## Project Structure
+Planned repository layout (created in T1). Names follow [TECH_STACK.md](TECH_STACK.md) conventions.
+
+```
+funfinder-aisdlc/
+├── AGENTS.md
+├── README.md
+├── FunFinder.sln                      # .NET solution: Api + Api.Tests
+├── .editorconfig
+├── .gitignore
+├── docs/                              # project documents (intent, spec, plan, BRAND, ...)
+│   └── mockups/                       # HTML mockups and screenshots
+└── src/
+    ├── FunFinder.Api/                 # ASP.NET Core Web API (single backend project)
+    │   ├── Program.cs                 # composition root, middleware, CORS, OpenAPI
+    │   ├── Endpoints/                 # HTTP layer: one file per route group (items, categories, auth, me, moderation)
+    │   ├── Domain/                    # entities and enums: Item, Source, Category, User signals, ...
+    │   ├── Ranking/                   # pure, deterministic ranker and affinity updater (no I/O)
+    │   ├── Search/                    # radius and time-window query logic
+    │   ├── Ingestion/                 # IItemSource, source adapters, dedup, scheduler (hosted services)
+    │   ├── Data/                      # EF Core DbContext, configurations, migrations, seed data
+    │   └── appsettings.json           # non-secret config only
+    ├── FunFinder.Api.Tests/           # xUnit test project for the Web API and backend logic
+    │   ├── Integration/               # API tests via WebApplicationFactory against local SQL Server
+    │   ├── Unit/                      # ranker, affinity, time-window and opening-hours, dedup, validators
+    │   ├── Ingestion/                 # source adapter tests against recorded fixtures
+    │   └── Fixtures/                  # recorded third-party API responses and test data builders
+    └── FunFinder.Web/                 # React + TypeScript SPA (Vite)
+        ├── src/
+        │   ├── api/                   # the single typed API client
+        │   ├── components/            # one component per file, PascalCase
+        │   ├── pages/                 # Discover, ItemDetail, Profile, Submit, Moderation, auth
+        │   ├── hooks/
+        │   ├── styles/                # BRAND.md tokens as CSS custom properties
+        │   └── **/*.test.tsx          # Vitest and React Testing Library tests sit beside the code
+        ├── index.html
+        └── package.json
+```
+
+**Notes**
+- **Everything buildable lives under `src/`**: the API, its tests and the web app. Repo-level files (solution, `docs/`, config) stay at the root.
+- **One backend test project**, `src/FunFinder.Api.Tests`, covers both the Web API (integration tests through HTTP) and the backend logic (unit tests). Folders keep the two kinds apart. Run all with `dotnet test`. If it grows large, split into `FunFinder.Api.IntegrationTests` and `FunFinder.Api.UnitTests` and record the change here.
+- **One backend project for the MVP.** Folders mark the boundaries (Endpoints → Search/Ranking/Domain → Data). The `Ranking/` folder stays free of EF Core and HTTP types so it can be unit-tested and moved into its own project later if needed.
+- Integration tests use a dedicated local SQL Server test database with migrations applied (spatial behavior must match production). No test calls a live third-party API.
+- Frontend tests live beside the components they test, not in a separate project. End-to-end tests (post-M3) will go in `src/e2e/` once a tool is approved.
 
 ## Milestones
 | # | Milestone | Covers | Done When |
@@ -32,7 +78,7 @@ Build a thin end-to-end slice first, then add capability in layers. Each milesto
 Small, independently verifiable tasks. Each is done only when build, lint and tests pass (commands in [TECH_STACK.md](TECH_STACK.md)).
 
 ### M1 — Walking skeleton and anonymous discovery
-- [ ] **T1** — Scaffold repo layout: `src/FunFinder.Api`, `tests/FunFinder.Api.Tests`, `web/` (Vite + React + TS strict), `.editorconfig`, analyzers with warnings as errors, ESLint/Prettier. Fill in the Build/Test/Lint commands in `AGENTS.md`. _(NFR-12)_
+- [ ] **T1** — Scaffold the repo layout in [Project Structure](#project-structure): `FunFinder.sln`, `src/FunFinder.Api` (with the folders listed), `src/FunFinder.Api.Tests` (xUnit, `Microsoft.AspNetCore.Mvc.Testing`, with `Integration/`, `Unit/`, `Ingestion/`, `Fixtures/` and one passing smoke test for each of unit and integration), `src/FunFinder.Web/` (Vite + React + TS strict), `.editorconfig`, analyzers with warnings as errors, ESLint/Prettier. Fill in the Build/Test/Lint commands in `AGENTS.md`. _(NFR-11, NFR-12)_
 - [ ] **T2** — API foundations: health endpoint, `ProblemDetails`, OpenAPI document, CORS for frontend origin, structured logging with request IDs, connection string via user-secrets. _(NFR-9, NFR-12)_
 - [ ] **T3** — EF Core + NetTopologySuite setup. Entities `Item`, `Category`, `Source` with spatial index and time indexes. First migration. Seed categories (the 8) and a development dataset of items. _(FR-4, FR-5)_
 - [ ] **T4** — `GET /api/categories` and `GET /api/items/{id}`. _(FR-5, FR-6)_
@@ -135,4 +181,6 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 - 2026-12-18 — Visual style: professional card grid (Facebook-like light canvas and blue, Amazon-like navy header, orange accent and yellow primary button), after mockup 3 was judged too bright. Mockup 4 is the reference; tokens and rules in [BRAND.md](BRAND.md) — gives the build one agreed look and avoids restyling later.
 - 2026-12-18 — Mockup 4 is responsive (phone, tablet, desktop) and is the layout reference for T9/T12 — mobile was a defect in the first version and should not regress.
 - 2026-12-18 — Known mockup color contrast shortfalls are fixed at build time (T12, T42) via BRAND.md, not by editing the mockup — keeps the mockup as the approved visual reference.
+- 2026-12-18 — Repository layout documented in Project Structure: an API project, one `src/FunFinder.Api.Tests` project (integration and unit folders) and a `src/FunFinder.Web/` SPA — one backend test project keeps the MVP simple while separating HTTP-level tests from pure logic tests; split later if it grows.
+- 2026-12-18 — Single backend project with folder boundaries (no separate Core/Infrastructure projects yet) — less ceremony for an MVP; the pure `Ranking/` folder can be extracted later.
 - 2026-12-18 — Spec decisions (US launch, Identity, Leaflet + Nominatim, `geography` type, 8 categories, trust after 3 approvals) are in the Resolved Decisions table in [spec.md](spec.md).

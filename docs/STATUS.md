@@ -16,6 +16,8 @@
 - Added `docs/BRAND.md` (color tokens, type, shape, layout, components, voice, accessibility notes). Documented the style decisions in `spec.md` (Visual design, Resolved Decisions) and `plan.md` (T7, T9, T12, T42, Open Items, Decisions Log). Added `BRAND.md` to the document list in `AGENTS.md`.
 - Added `.gitignore` and `.mcp.json` (Playwright MCP, project scope).
 
+- Documented the planned folder structure in `plan.md` (Project Structure), including a single backend test project `src/FunFinder.Api.Tests` with `Integration/`, `Unit/`, `Ingestion/` and `Fixtures/` folders. Updated T1 and the layout in `TECH_STACK.md` to match. API, tests and web app all live under `src/` (`src/FunFinder.Api`, `src/FunFinder.Api.Tests`, `src/FunFinder.Web`).
+
 ## In Progress
 - Owner review of `spec.md` and `plan.md`.
 

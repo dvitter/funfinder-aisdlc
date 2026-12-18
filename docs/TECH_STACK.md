@@ -82,13 +82,17 @@ The two are built, tested, and deployed independently and communicate only throu
 | Run (API) | .NET SDK | `dotnet run --project src/FunFinder.Api` |
 | Run (Web) | Vite | `npm run dev` |
 
+Web commands run from `src/FunFinder.Web/`; API commands run from the repo root.
+
 ## Conventions
 <!-- Code style, naming, folder layout. -->
 - Proposed repository layout:
+  - `FunFinder.sln` — .NET solution (Api and Api.Tests)
   - `src/FunFinder.Api/` — ASP.NET Core Web API project
-  - `tests/FunFinder.Api.Tests/` — backend tests
-  - `web/` — React + TypeScript app (Vite)
+  - `src/FunFinder.Api.Tests/` — xUnit backend test project: `Integration/` (Web API tests), `Unit/` (ranking and other logic), `Ingestion/` (adapter fixture tests), `Fixtures/`
+  - `src/FunFinder.Web/` — React + TypeScript app (Vite); frontend tests sit beside the code
   - `docs/` — project documents
+  - Full tree and rationale: [plan.md](plan.md#project-structure)
 - C#: nullable reference types enabled; PascalCase for types and members, `I` prefix for interfaces, `Async` suffix for async methods; follow `.editorconfig`.
 - API: RESTful, JSON, camelCase property names; plural-noun routes (e.g. `/api/events`); standard HTTP status codes; `ProblemDetails` for errors; documented via OpenAPI.
 - React: function components and hooks only; one component per file, PascalCase filenames; TypeScript `strict` on; no `any` without justification.
