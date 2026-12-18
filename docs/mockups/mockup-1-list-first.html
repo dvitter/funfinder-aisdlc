@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FunFinder – Mockup 1: List-first</title>
+<style>
+:root{--bg:#faf7f2;--ink:#1d1b19;--mut:#6b655d;--line:#e4ddd2;--acc:#d9480f;--acc2:#fff0e6;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+.s{font-family:system-ui,Segoe UI,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:700;letter-spacing:-.5px}.logo b{color:var(--acc)}
+nav{display:flex;gap:20px;align-items:center;font:14px system-ui}nav a{color:var(--mut);text-decoration:none}
+.btn{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font:600 14px system-ui;border:0}
+.hero{padding:36px 40px 20px;max-width:1100px;margin:auto}
+h1{font-size:40px;margin:0 0 6px;letter-spacing:-1px}.hero p{margin:0 0 22px;color:var(--mut)}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1.3fr 1fr 1.6fr;gap:20px;font-family:system-ui}
+.bar label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px;font-weight:600}
+.in{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:15px;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg span{padding:7px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}.seg .on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px;font-family:system-ui}
+.chip{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px}.chip.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+.tools{display:flex;justify-content:space-between;align-items:center;font:14px system-ui;color:var(--mut);margin:14px 0}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.tog span{padding:6px 14px;background:#fff}.tog .on{background:var(--ink);color:#fff}
+.list{display:flex;flex-direction:column;gap:12px;padding-bottom:40px}
+.item{display:grid;grid-template-columns:96px 1fr auto;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;align-items:center}
+.when{text-align:center;font-family:system-ui;border-right:1px solid var(--line);padding-right:14px}.when b{display:block;font-size:22px;line-height:1.1}.when small{color:var(--mut);font-size:12px}
+.item h3{margin:0 0 4px;font-size:20px}.meta{font:14px system-ui;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
+.tag{color:var(--acc);font-weight:600}.why{font:italic 13px Georgia;color:var(--mut);margin-top:6px}
+.act{display:flex;gap:8px;font:16px system-ui}.act span{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+.src{font:12px system-ui;color:var(--mut);text-align:right;margin-top:8px}
+footer{text-align:center;font:12px system-ui;color:var(--mut);padding:20px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><div class="logo">Fun<b>Finder</b></div><nav><a>Discover</a><a>Saved</a><a>Submit</a><a>Sign in</a><span class="btn">Register</span></nav></header>
+<main class="hero">
+<h1>What's on while you're free?</h1><p>Events and sights near you, open when you are.</p>
+<div class="bar">
+ <div><label>Location</label><div class="in"><span>📍 Austin, TX</span><span style="color:var(--acc)">Use my location</span></div></div>
+ <div><label>Radius · 10 km</label><input type="range" min="1" max="100" value="10"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>1 km</span><span>100 km</span></div></div>
+ <div><label>I'm free</label><div class="seg"><span>Now</span><span>Today</span><span class="on">Tonight</span><span>This weekend</span><span>Custom…</span></div></div>
+</div>
+<div class="chips"><span class="chip on">All</span><span class="chip">Music &amp; concerts</span><span class="chip on">Food &amp; drink</span><span class="chip">Arts &amp; culture</span><span class="chip">Sports &amp; outdoors</span><span class="chip">Family &amp; kids</span><span class="chip">Nightlife &amp; social</span><span class="chip">Community &amp; learning</span><span class="chip">Film &amp; comedy</span></div>
+<div class="tools"><span>24 results within 10 km · tonight</span><div class="tog"><span class="on">List</span><span>Map</span></div></div>
+<div class="list">
+ <div class="item"><div class="when"><b>7:30</b><small>PM · Fri</small></div><div><h3>Blue Note Jazz Quartet</h3><div class="meta"><span class="tag">Music &amp; concerts</span><span>The Elephant Room</span><span>1.2 km</span><span>7:30–10:30 PM</span></div><div class="why">Matches your interest in live music</div></div><div><div class="act"><span>👍</span><span>👎</span><span>♡</span></div><div class="src">via Ticketmaster ↗</div></div></div>
+ <div class="item"><div class="when"><b>Open</b><small>until 11 PM</small></div><div><h3>Zilker Botanical Garden Night Walk</h3><div class="meta"><span class="tag">Sports &amp; outdoors</span><span>Sight</span><span>2.8 km</span><span>Open until 11:00 PM</span></div></div><div><div class="act"><span>👍</span><span>👎</span><span>♡</span></div><div class="src">© OpenStreetMap ↗</div></div></div>
+ <div class="item"><div class="when"><b>6:00</b><small>PM · Fri</small></div><div><h3>Eastside Food Truck Rally</h3><div class="meta"><span class="tag">Food &amp; drink</span><span>Fiesta Gardens</span><span>3.4 km</span><span>6:00–10:00 PM</span></div></div><div><div class="act"><span>👍</span><span>👎</span><span>♡</span></div><div class="src">via Eventbrite ↗</div></div></div>
+ <div class="item"><div class="when"><b>8:00</b><small>PM · Fri</small></div><div><h3>Stand-up Showcase: Local Legends</h3><div class="meta"><span class="tag">Film &amp; comedy</span><span>Cap City Comedy</span><span>4.1 km</span><span>8:00–10:00 PM</span></div><div class="why">Popular near you</div></div><div><div class="act"><span>👍</span><span>👎</span><span>♡</span></div><div class="src">via Ticketmaster ↗</div></div></div>
+</div></main>
+<footer>Event data © Ticketmaster, Eventbrite · Map data © OpenStreetMap contributors · Privacy · Terms</footer>
+</body></html>

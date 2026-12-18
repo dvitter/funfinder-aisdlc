@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FunFinder – Mockup 2: Map + list split</title>
+<style>
+:root{--bg:#0f172a;--pan:#111c33;--card:#18243f;--ink:#e8edf7;--mut:#93a0ba;--line:#26345a;--acc:#22d3ee;--acc2:#a78bfa}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font:15px/1.4 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--pan);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;color:transparent}
+.search{flex:1;max-width:420px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--mut)}
+.sp{flex:1}a{color:var(--mut)}.btn{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04121c;font-weight:700;padding:7px 14px;border-radius:10px}
+.filters{display:flex;gap:18px;align-items:center;padding:10px 20px;background:var(--pan);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.f{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.f b{color:var(--ink)}
+input[type=range]{accent-color:var(--acc);width:130px}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px}.seg span{padding:5px 12px;border-radius:8px;font-size:13px;color:var(--mut)}.seg .on{background:var(--acc);color:#04121c;font-weight:700}
+.chips{display:flex;gap:8px;padding:10px 20px;overflow:hidden;border-bottom:1px solid var(--line)}
+.chip{white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mut)}.chip.on{border-color:var(--acc);color:var(--acc)}
+.main{flex:1;display:grid;grid-template-columns:440px 1fr;min-height:0}
+.side{overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line)}
+.cnt{color:var(--mut);font-size:13px;display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.card.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.card h3{margin:0 0 4px;font-size:16px}.m{font-size:13px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}.cat{color:var(--acc2);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--mut)}
+.map{position:relative;background:#16223d;overflow:hidden;
+ background-image:linear-gradient(#1e2d52 1px,transparent 1px),linear-gradient(90deg,#1e2d52 1px,transparent 1px);background-size:60px 60px}
+.road{position:absolute;background:#2a3c68;border-radius:4px}
+.park{position:absolute;background:#173a3a;border-radius:20px}.river{position:absolute;background:#1b3d6b;border-radius:40px;transform:rotate(-18deg)}
+.circ{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border:2px dashed var(--acc);border-radius:50%;background:rgba(34,211,238,.06)}
+.me{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;background:#3b82f6;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 8px rgba(59,130,246,.3)}
+.pin{position:absolute;width:28px;height:28px;background:var(--acc2);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff}.pin.sel{background:var(--acc);width:36px;height:36px}
+.pop{position:absolute;background:var(--ink);color:#0f172a;border-radius:10px;padding:10px 12px;width:210px;font-size:13px;box-shadow:0 8px 24px #0006}.pop b{display:block}
+.attr{position:absolute;right:8px;bottom:6px;font-size:11px;color:var(--mut);background:#0f172acc;padding:2px 6px;border-radius:4px}
+.zoom{position:absolute;left:14px;top:14px;background:var(--pan);border:1px solid var(--line);border-radius:8px;display:grid}.zoom span{padding:6px 12px;text-align:center}
+</style></head><body>
+<header><div class="logo">FunFinder</div><div class="search">📍 Austin, TX <span style="float:right;color:var(--acc)">⌖ Locate me</span></div><div class="sp"></div><a>Saved</a><a>Submit</a><a>Sign in</a><span class="btn">Register</span></header>
+<div class="filters">
+ <div class="f">Free: <div class="seg"><span>Now</span><span>Today</span><span class="on">Tonight</span><span>Weekend</span><span>Custom</span></div></div>
+ <div class="f">Radius <input type="range" value="10"><b>10 km</b></div>
+ <div class="f" style="margin-left:auto">View: <div class="seg"><span class="on">Split</span><span>List</span><span>Map</span></div></div>
+</div>
+<div class="chips"><span class="chip on">Music &amp; concerts</span><span class="chip">Sports &amp; outdoors</span><span class="chip">Arts &amp; culture</span><span class="chip on">Food &amp; drink</span><span class="chip">Family &amp; kids</span><span class="chip">Nightlife &amp; social</span><span class="chip">Community &amp; learning</span><span class="chip">Film &amp; comedy</span></div>
+<div class="main">
+ <section class="side"><div class="cnt"><span>18 results · tonight · within 10 km</span><span>Sort: Best match ▾</span></div>
+  <div class="card sel"><h3>Blue Note Jazz Quartet</h3><div class="m"><span class="cat">Music &amp; concerts</span><span>1.2 km</span><span>7:30–10:30 PM</span></div><div class="row"><span>via Ticketmaster ↗</span><span>👍 👎 ♡</span></div></div>
+  <div class="card"><h3>Zilker Botanical Garden Night Walk</h3><div class="m"><span class="cat">Sports &amp; outdoors</span><span>2.8 km</span><span>Open until 11 PM</span></div><div class="row"><span>© OpenStreetMap ↗</span><span>👍 👎 ♡</span></div></div>
+  <div class="card"><h3>Eastside Food Truck Rally</h3><div class="m"><span class="cat">Food &amp; drink</span><span>3.4 km</span><span>6:00–10:00 PM</span></div><div class="row"><span>via Eventbrite ↗</span><span>👍 👎 ♡</span></div></div>
+  <div class="card"><h3>Stand-up Showcase: Local Legends</h3><div class="m"><span class="cat">Film &amp; comedy</span><span>4.1 km</span><span>8:00–10:00 PM</span></div><div class="row"><span>via Ticketmaster ↗</span><span>👍 👎 ♡</span></div></div>
+  <div class="card"><h3>Mural Walk: East Austin</h3><div class="m"><span class="cat">Arts &amp; culture</span><span>4.6 km</span><span>Always open</span></div><div class="row"><span>© OpenStreetMap ↗</span><span>👍 👎 ♡</span></div></div>
+ </section>
+ <section class="map">
+  <div class="river" style="left:-5%;top:62%;width:110%;height:70px"></div>
+  <div class="park" style="left:12%;top:14%;width:200px;height:130px"></div><div class="park" style="left:68%;top:70%;width:180px;height:120px"></div>
+  <div class="road" style="left:0;top:38%;width:100%;height:10px"></div><div class="road" style="left:46%;top:0;width:10px;height:100%"></div><div class="road" style="left:20%;top:0;width:6px;height:100%"></div>
+  <div class="circ"></div><div class="me"></div>
+  <div class="pin sel" style="left:54%;top:30%"></div><div class="pin" style="left:36%;top:60%"></div><div class="pin" style="left:66%;top:52%"></div><div class="pin" style="left:44%;top:22%"></div><div class="pin" style="left:30%;top:36%"></div><div class="pin" style="left:72%;top:28%"></div><div class="pin" style="left:58%;top:70%"></div>
+  <div class="pop" style="left:calc(54% + 30px);top:14%"><b>Blue Note Jazz Quartet</b>The Elephant Room · 1.2 km<br>7:30–10:30 PM<br><span style="color:#0e7490;font-weight:600">View details →</span></div>
+  <div class="zoom"><span>+</span><span>−</span></div><div class="attr">© OpenStreetMap contributors</div>
+ </section>
+</div></body></html>

@@ -1,6 +1,17 @@
 # Steps I took
 
-1. Created AI SDLC documents and /docs folder using CC
+1. Created AI SDLC documents and /docs folder using CC prompt:
+    Set a repo up for AI SDLC development with all of the proper files and folders.
+    ## Folders to Add
+    /docs
+    ## Files to Add
+    /docs/intent.md
+    /docs/spec.md
+    /docs/plan.md
+    /docs/TECH_STACK.md
+    /docs/STATUS.md
+    /docs/REVIEW.md
+    AGENTS.md
 2. Filled in initial intent.md
 3. Asked CC to fill in TECH_STACK.md based on my preferred technologies
 4. Asked CC to interview me to refine and improve intent.mt
@@ -9,3 +20,8 @@
 7. Finally asked to fill in the plan.md once specs.md were finalized.
 8. Told CC to update STATUS.md by creating a hook for this:
     After every update on files in /docs I want you to update the STATUS.md file, can you setup a hook to do this?
+9. Ask "claude mcp add -s project playwright -- npx @playwright/mcp@latest"
+10. Asked to "make 3 different mockups of the application home page following the specs.md and take a screenshot of each using Playwright and save it beside the HTML. save these mockups in a folder named /docs/mockups/."
+    CC installed Chromium to browse/take screenshots
+11. Asked CC to create the .gitignore for me
+12. 
