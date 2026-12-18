@@ -35,7 +35,8 @@ public sealed record ItemSummary(
     string? SourceAttribution,
     string? SourceUrl);
 
-public sealed record SearchResult(IReadOnlyList<ItemSummary> Items, int Page, int PageSize, int Total);
+/// <param name="Truncated">True when more than <see cref="ItemSearch.MaxCandidates"/> items matched, so only the nearest were ranked and <paramref name="Total"/> is a lower bound.</param>
+public sealed record SearchResult(IReadOnlyList<ItemSummary> Items, int Page, int PageSize, int Total, bool Truncated);
 
 public class ItemSearch(FunFinderDbContext db, RankingWeights weights)
 {
@@ -65,7 +66,7 @@ public class ItemSearch(FunFinderDbContext db, RankingWeights weights)
 
         var rows = await query
             .OrderBy(i => i.Location.Distance(origin))
-            .Take(MaxCandidates)
+            .Take(MaxCandidates + 1)
             .Select(i => new
             {
                 Item = i,
@@ -75,6 +76,12 @@ public class ItemSearch(FunFinderDbContext db, RankingWeights weights)
                 DistanceMeters = i.Location.Distance(origin),
             })
             .ToListAsync(ct);
+
+        var truncated = rows.Count > MaxCandidates;
+        if (truncated)
+        {
+            rows.RemoveAt(rows.Count - 1);
+        }
 
         var ranked = new List<ItemSummary>(rows.Count);
         foreach (var r in rows)
@@ -108,6 +115,6 @@ public class ItemSearch(FunFinderDbContext db, RankingWeights weights)
             .Skip((q.Page - 1) * q.PageSize).Take(q.PageSize)
             .ToList();
 
-        return new SearchResult(page, q.Page, q.PageSize, ranked.Count);
+        return new SearchResult(page, q.Page, q.PageSize, ranked.Count, truncated);
     }
 }

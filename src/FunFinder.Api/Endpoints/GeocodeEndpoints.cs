@@ -11,6 +11,8 @@ internal static partial class GeocodeLog
 public static class GeocodeEndpoints
 {
     public const int MaxQueryLength = 200;
+    public const string RateLimitPolicy = "geocode";
+    public const int PermitsPerMinute = 20; // below the 60/min upstream throughput, so one client cannot fill the wait queue
 
     public static IEndpointRouteBuilder MapGeocodeEndpoints(this IEndpointRouteBuilder app)
     {
@@ -29,12 +31,17 @@ public static class GeocodeEndpoints
             {
                 return Results.Ok(await geocoder.SearchAsync(query, ct));
             }
-            catch (HttpRequestException)
+            catch (Exception ex) when (ex is HttpRequestException || (ex is OperationCanceledException && !ct.IsCancellationRequested))
             {
+                // Upstream error, or the upstream call timed out (the caller has not gone away).
                 GeocodeLog.ProviderFailed(logger);
                 return Results.Problem(statusCode: StatusCodes.Status502BadGateway, title: "The place lookup service is unavailable.");
             }
-        }).WithName("Geocode");
+            catch (GeocoderBusyException)
+            {
+                return Results.Problem(statusCode: StatusCodes.Status429TooManyRequests, title: "Too many place lookups right now. Try again shortly.");
+            }
+        }).WithName("Geocode").RequireRateLimiting(RateLimitPolicy);
         return app;
     }
 }

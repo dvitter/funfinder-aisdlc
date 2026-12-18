@@ -44,4 +44,9 @@
 17. Asked "make sure npm test runs all unit and end-to-end tests and fails if any tests fail. Add it to AGENTS.md and show me any issues that need to be fixed."
     CC added /src/e2e to support testing and ran all tests, making fixes until they passed
     Can now run tests with just "npm test"
-    
+
+## Deploy (REVIEW.md)
+18. Code review - pasted in course REVIEW.md starting template
+19. Asked "review branch per /docs/review.md"
+20. Asked to fix all important items and bugs.
+21. Re-ran review again and again until important ones resolved.

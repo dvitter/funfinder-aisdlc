@@ -96,6 +96,7 @@ public class ItemsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var second = await SearchAsync(pageSize: 1, page: 2);
         Assert.Single(first.Items);
         Assert.Equal(all.Total, first.Total);
+        Assert.False(all.Truncated);
         Assert.Equal(all.Items[0].Id, first.Items[0].Id);
         Assert.Equal(all.Items[1].Id, second.Items[0].Id);
     }

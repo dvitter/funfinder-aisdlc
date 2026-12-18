@@ -9,7 +9,7 @@ Read these before starting work, in this order:
 3. [docs/plan.md](docs/plan.md) — how and in what order
 4. [docs/TECH_STACK.md](docs/TECH_STACK.md) — approved tools and conventions
 5. [docs/STATUS.md](docs/STATUS.md) — current progress and next steps
-6. [docs/REVIEW.md](docs/REVIEW.md) — review checklist and log
+6. [docs/REVIEW.md](docs/REVIEW.md) — review policy (passes, Important findings, nits) and review log
 7. [docs/BRAND.md](docs/BRAND.md) — visual style and branding (read before any UI work)
 
 ## Workflow

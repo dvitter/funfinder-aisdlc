@@ -83,10 +83,10 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [x] **T2** — API foundations: health endpoint, `ProblemDetails`, OpenAPI document, CORS for frontend origin, structured logging with request IDs, connection string via user-secrets. _(NFR-9, NFR-12)_
 - [x] **T3** — EF Core + NetTopologySuite setup. Entities `Item`, `Category`, `Source` with spatial index and time indexes. First migration. Seed categories (the 8) and a development dataset of items. _(FR-4, FR-5)_
 - [x] **T4** — `GET /api/categories` and `GET /api/items/{id}`. _(FR-5, FR-6)_
-- [x] **T5** — `GET /api/items` search: radius filter via spatial query, time-window overlap for events and opening hours for sights, category filter, paging, distance in result. Integration tests including boundary cases (just inside and outside radius and window). _(FR-2, FR-3, FR-4, FR-5)_
+- [x] **T5** — `GET /api/items` search: radius filter via spatial query, time-window overlap for events and opening hours for sights, category filter, paging, distance in result. Integration tests including boundary cases (just inside and outside radius and window). _(FR-2, FR-3, FR-4, FR-5)_ Response carries `truncated` when the 2000-candidate cap is hit (lifted properly in T20).
 - [x] **T6** — Baseline ranker (time fit, proximity, popularity), pure and unit-tested; used for anonymous results. _(FR-8)_
 - [x] **T7** — Frontend shell: React Router, TanStack Query, the single typed API client generated from or checked against OpenAPI. Implement the [BRAND.md](BRAND.md) color, type, radius and spacing tokens as CSS custom properties, and the shared header, sub-nav and footer. Decide the UI component library (or plain CSS) here and record it in `TECH_STACK.md`. _(NFR-12, NFR-3)_
-- [x] **T8** — Location control: browser geolocation, typed-place geocoding via Nominatim (proxied through the API with caching and a User-Agent, to respect the usage policy), graceful denial. Location kept client-side only. _(FR-1, FR-27)_
+- [x] **T8** — Location control: browser geolocation, typed-place geocoding via Nominatim (proxied through the API with caching and a User-Agent, to respect the usage policy), graceful denial. Location kept client-side only. _(FR-1, FR-27)_ Also in M1: per-IP rate limit (20/min), bounded cache, capped wait queue, and no query text in logs.
 - [x] **T9** — Discover page: radius control, time-window presets and custom range, category chips, result cards, paging; persisted settings in local storage. Follow the layout of [mockup 4](mockups/mockup-4-professional-cards.html) (filter sidebar, result bar, equal-height card grid, sideways-scrolling filter rows on phones). _(FR-2, FR-3, FR-4, FR-5, FR-8)_
 - [x] **T10** — Item detail page with source attribution and outbound link. _(FR-6)_
 - [x] **T11** — Map view (Leaflet, OSM tiles with attribution) and list/map toggle. _(FR-7)_
@@ -100,7 +100,7 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [ ] **T17** — Scheduler (hosted service) with per-source isolation, retries and back-off; a failed run leaves existing data intact. _(NFR-8)_
 - [ ] **T18** — De-duplication across sources (normalized title, venue, start time tolerance) keeping all source links. _(FR-20)_
 - [ ] **T19** — Ingestion status endpoint or admin view: last run, counts, errors. _(FR-29)_
-- [ ] **T20** — Volume check: load a realistic US-scale dataset and confirm search performance with indexes; tune. _(NFR-1, NFR-2)_
+- [ ] **T20** — Volume check: load a realistic US-scale dataset and confirm search performance with indexes; tune. _(NFR-1, NFR-2)_ Remove the 2000-candidate cap or make `truncated` unnecessary.
 
 ### M3 — Accounts, interests, saves, ratings
 - [ ] **T21** — ASP.NET Core Identity with EF Core stores, roles (`User`, `Moderator`, `Admin`), registration, sign in/out, session expiry; secure cookie settings, CSRF protection, auth rate limiting. Record the session mechanism in `TECH_STACK.md`. _(FR-9, FR-28, NFR-6)_
@@ -129,7 +129,7 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [ ] **T38** — Data view and export (`GET /api/me/data`) and profile "My data" UI. _(FR-25)_
 - [ ] **T39** — Delete behavior data and delete account, with choice to remove or anonymize submitted content; cascade tests. _(FR-26)_
 - [ ] **T40** — Privacy review: confirm no precise location in storage or server logs; privacy notice and consent handling. _(FR-27, NFR-5)_
-- [ ] **T41** — Security pass: headers, rate limiting on public endpoints, dependency audit, injection/XSS checks. _(NFR-6)_
+- [ ] **T41** — Security pass: headers, rate limiting on public endpoints, dependency audit, injection/XSS checks. _(NFR-6)_ The public geocode endpoint is already rate limited (T8); extend to the other public endpoints.
 - [ ] **T42** — Accessibility audit and fixes against WCAG 2.2 AA on the main flows, including a contrast re-check of every [BRAND.md](BRAND.md) token pair in use. _(NFR-4)_
 - [ ] **T43** — Performance testing against the targets (p95 ≤ 500 ms search, first list ≤ 3 s); tune queries, add caching if needed. _(NFR-1, NFR-2)_
 - [ ] **T44** — Deployment: choose hosting, CI pipeline (build, lint, test), secret store, production DB, metrics and health checks. Record in `TECH_STACK.md`. _(NFR-8, NFR-9)_

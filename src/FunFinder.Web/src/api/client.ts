@@ -33,6 +33,8 @@ export interface SearchResult {
   page: number;
   pageSize: number;
   total: number;
+  /** True when more matches existed than were ranked, so `total` is a lower bound. */
+  truncated: boolean;
 }
 
 export interface ItemDetail {

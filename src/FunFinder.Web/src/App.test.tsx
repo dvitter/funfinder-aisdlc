@@ -68,6 +68,7 @@ beforeEach(() => {
     page: 1,
     pageSize: 20,
     total: 2,
+    truncated: false,
   });
 });
 afterEach(() => vi.clearAllMocks());
@@ -168,6 +169,7 @@ describe('Discover page', () => {
       page: 1,
       pageSize: 20,
       total: 45,
+      truncated: false,
     });
     renderApp(<App />);
     await screen.findByText('Page 1 of 3');
@@ -186,6 +188,7 @@ describe('Discover page', () => {
       page: 1,
       pageSize: 20,
       total: 0,
+      truncated: false,
     });
     const { unmount } = renderApp(<App />);
     expect(await screen.findByText(/Nothing found/)).toBeInTheDocument();

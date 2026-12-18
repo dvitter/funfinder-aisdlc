@@ -89,8 +89,11 @@ export default function DiscoverPage() {
               <span aria-live="polite">
                 {results.data ? (
                   <>
-                    <b>{results.data.total}</b> results for <b>{PRESET_LABELS[preset]}</b> within{' '}
-                    <b>{radiusKm} km</b>
+                    <b>
+                      {results.data.total}
+                      {results.data.truncated ? '+' : ''}
+                    </b>{' '}
+                    results for <b>{PRESET_LABELS[preset]}</b> within <b>{radiusKm} km</b>
                   </>
                 ) : (
                   'Loading…'
