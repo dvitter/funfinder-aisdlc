@@ -1,6 +1,6 @@
 # Brand and Visual Style
 
-> Style and branding for FunFinder's UI. Source of truth: [mockups/mockup-4-professional-cards.html](mockups/mockup-4-professional-cards.html). Requirements live in [spec.md](spec.md); implementation order in [plan.md](plan.md).
+> Style and branding for FunFinder's UI. Source of truth: [mockups/mockup-4-professional-cards.html](mockups/mockup-4-professional-cards.html). Requirements live in [spec.md](spec.md); implementation order in [changes/mvp/plan.md](changes/mvp/plan.md).
 
 ## Direction
 A **professional, trustworthy, information-dense** look. It borrows the clean social-feed feel of Facebook (light gray canvas, white rounded cards, one blue for interaction) and the marketplace clarity of Amazon (dark navy header, orange accent, a filter sidebar with counts, a bold yellow primary button, teal links).

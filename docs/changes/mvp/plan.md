@@ -1,11 +1,13 @@
 # Plan
 
-> How we will build it. Traces to requirement IDs in [spec.md](spec.md). Progress is tracked in [STATUS.md](STATUS.md).
+> How we will build the MVP change. Traces to requirement IDs in [spec.md](../../spec.md). Progress is tracked in [STATUS.md](../../STATUS.md).
+>
+> The FR/NFR IDs below refer to the original MVP requirements list. [spec.md](../../spec.md) now describes only what is built and uses its own numbering; the original list is in git history (commit `2d606db`).
 
 ## Approach
 Build a thin end-to-end slice first, then add capability in layers. Each milestone leaves the app working and deployable.
 
-**Architecture** (see [TECH_STACK.md](TECH_STACK.md)): a React/TypeScript SPA (`src/FunFinder.Web/`) calls an ASP.NET Core Web API (`src/FunFinder.Api/`) over REST/JSON. The API uses EF Core on SQL Server 2022 with `geography` columns for location. Background ingestion jobs run inside the API host (hosted services) on a schedule.
+**Architecture** (see [TECH_STACK.md](../../TECH_STACK.md)): a React/TypeScript SPA (`src/FunFinder.Web/`) calls an ASP.NET Core Web API (`src/FunFinder.Api/`) over REST/JSON. The API uses EF Core on SQL Server 2022 with `geography` columns for location. Background ingestion jobs run inside the API host (hosted services) on a schedule.
 
 **Key design decisions**
 - **Single `Item` table for events and sights**, discriminated by type, so search, ranking and moderation share one path.
@@ -18,7 +20,7 @@ Build a thin end-to-end slice first, then add capability in layers. Each milesto
 **Order of work:** skeleton and discovery → real data → accounts → personalization → contributions and moderation → privacy and hardening.
 
 ## Project Structure
-Planned repository layout (created in T1). Names follow [TECH_STACK.md](TECH_STACK.md) conventions.
+Planned repository layout (created in T1). Names follow [TECH_STACK.md](../../TECH_STACK.md) conventions.
 
 ```
 funfinder-aisdlc/
@@ -78,7 +80,7 @@ funfinder-aisdlc/
 | Post-MVP | Eventbrite adapter (if access is confirmed), scraping (FR-24), social, itinerary/routing | FR-24 | Not scheduled. |
 
 ## Tasks
-Small, independently verifiable tasks. Each is done only when build, lint and tests pass (commands in [TECH_STACK.md](TECH_STACK.md)).
+Small, independently verifiable tasks. Each is done only when build, lint and tests pass (commands in [TECH_STACK.md](../../TECH_STACK.md)).
 
 ### M1 — Walking skeleton and anonymous discovery
 - [x] **T1** — Scaffold the repo layout in [Project Structure](#project-structure): `FunFinder.sln`, `src/FunFinder.Api` (with the folders listed), `src/FunFinder.Api.Tests` (xUnit, `Microsoft.AspNetCore.Mvc.Testing`, with `Integration/`, `Unit/`, `Ingestion/`, `Fixtures/` and one passing smoke test for each of unit and integration), `src/FunFinder.Web/` (Vite + React + TS strict), `.editorconfig`, analyzers with warnings as errors, ESLint/Prettier. Fill in the Build/Test/Lint commands in `AGENTS.md`. _(NFR-11, NFR-12)_
@@ -87,12 +89,12 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [x] **T4** — `GET /api/categories` and `GET /api/items/{id}`. _(FR-5, FR-6)_
 - [x] **T5** — `GET /api/items` search: radius filter via spatial query, time-window overlap for events and opening hours for sights, category filter, paging, distance in result. Integration tests including boundary cases (just inside and outside radius and window). _(FR-2, FR-3, FR-4, FR-5)_ Response carries `truncated` when the 2000-candidate cap is hit (lifted properly in T20).
 - [x] **T6** — Baseline ranker (time fit, proximity, popularity), pure and unit-tested; used for anonymous results. _(FR-8)_
-- [x] **T7** — Frontend shell: React Router, TanStack Query, the single typed API client generated from or checked against OpenAPI. Implement the [BRAND.md](BRAND.md) color, type, radius and spacing tokens as CSS custom properties, and the shared header, sub-nav and footer. Decide the UI component library (or plain CSS) here and record it in `TECH_STACK.md`. _(NFR-12, NFR-3)_
+- [x] **T7** — Frontend shell: React Router, TanStack Query, the single typed API client generated from or checked against OpenAPI. Implement the [BRAND.md](../../BRAND.md) color, type, radius and spacing tokens as CSS custom properties, and the shared header, sub-nav and footer. Decide the UI component library (or plain CSS) here and record it in `TECH_STACK.md`. _(NFR-12, NFR-3)_
 - [x] **T8** — Location control: browser geolocation, typed-place geocoding via Nominatim (proxied through the API with caching and a User-Agent, to respect the usage policy), graceful denial. Location kept client-side only. _(FR-1, FR-27)_ Also in M1: per-IP rate limit (20/min), bounded cache, capped wait queue, and no query text in logs.
-- [x] **T9** — Discover page: radius control, time-window presets and custom range, category chips, result cards, paging; persisted settings in local storage. Follow the layout of [mockup 4](mockups/mockup-4-professional-cards.html) (filter sidebar, result bar, equal-height card grid, sideways-scrolling filter rows on phones). _(FR-2, FR-3, FR-4, FR-5, FR-8)_
+- [x] **T9** — Discover page: radius control, time-window presets and custom range, category chips, result cards, paging; persisted settings in local storage. Follow the layout of [mockup 4](../../mockups/mockup-4-professional-cards.html) (filter sidebar, result bar, equal-height card grid, sideways-scrolling filter rows on phones). _(FR-2, FR-3, FR-4, FR-5, FR-8)_
 - [x] **T10** — Item detail page with source attribution and outbound link. _(FR-6)_
 - [x] **T11** — Map view (Leaflet, OSM tiles with attribution) and list/map toggle. _(FR-7)_
-- [x] **T12** — Responsive layout checks from 360 px up (also at 390, 820 and 1440 px, with no horizontal page scroll); baseline accessibility pass (keyboard, labels, focus rings, 44 px tap targets, contrast). Apply the contrast fixes listed in [BRAND.md](BRAND.md) (darker blue for white-on-blue and blue-on-pale-blue). _(NFR-3, NFR-4)_
+- [x] **T12** — Responsive layout checks from 360 px up (also at 390, 820 and 1440 px, with no horizontal page scroll); baseline accessibility pass (keyboard, labels, focus rings, 44 px tap targets, contrast). Apply the contrast fixes listed in [BRAND.md](../../BRAND.md) (darker blue for white-on-blue and blue-on-pale-blue). _(NFR-3, NFR-4)_
 
 ### M1 follow-ups (owner-requested changes, 2026-12-21)
 - [x] **T45** — Initial test dataset and loader: `data/seeding/dc-seed-data.csv` (244 events and sights within 50 miles of Washington, DC, all `Item` fields) and the `seed-events` project skill (`.claude/skills/seed-events/`), which loads the CSV in one serializable transaction only when `Items` is empty and never updates or deletes existing rows. Tested against an empty scratch database and the non-empty dev database. _(FR-4, FR-8)_
@@ -137,7 +139,7 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [ ] **T39** — Delete behavior data and delete account, with choice to remove or anonymize submitted content; cascade tests. _(FR-26)_
 - [ ] **T40** — Privacy review: confirm no precise location in storage or server logs; privacy notice and consent handling. _(FR-27, NFR-5)_
 - [ ] **T41** — Security pass: headers, rate limiting on public endpoints, dependency audit, injection/XSS checks. _(NFR-6)_ The public geocode endpoint is already rate limited (T8); extend to the other public endpoints.
-- [ ] **T42** — Accessibility audit and fixes against WCAG 2.2 AA on the main flows, including a contrast re-check of every [BRAND.md](BRAND.md) token pair in use. _(NFR-4)_
+- [ ] **T42** — Accessibility audit and fixes against WCAG 2.2 AA on the main flows, including a contrast re-check of every [BRAND.md](../../BRAND.md) token pair in use. _(NFR-4)_
 - [ ] **T43** — Performance testing against the targets (p95 ≤ 500 ms search, first list ≤ 3 s); tune queries, add caching if needed. _(NFR-1, NFR-2)_
 - [ ] **T44** — Deployment: choose hosting, CI pipeline (build, lint, test), secret store, production DB, metrics and health checks. Record in `TECH_STACK.md`. _(NFR-8, NFR-9)_
 
@@ -148,7 +150,7 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - **Frontend tests (Vitest + React Testing Library)** for components and hooks, with the API client mocked.
 - **End-to-end tests (Playwright, `src/e2e`)** run against a real API and database. The Discover flows (location, radius, categories, detail, map, responsive no-scroll) exist from M1; the sign-in-and-feedback flow is added in M3.
 - **Evaluation harness (T31)** tracks the personalization success metric and runs on demand.
-- **Definition of done for any task:** `dotnet build -warnaserror`, `npm run lint`, `npm test` (which runs web unit, `dotnet test` and end-to-end) and `npm run build` pass; new behavior has tests; self-review against [REVIEW.md](REVIEW.md); `STATUS.md` updated.
+- **Definition of done for any task:** `dotnet build -warnaserror`, `npm run lint`, `npm test` (which runs web unit, `dotnet test` and end-to-end) and `npm run build` pass; new behavior has tests; self-review against [REVIEW.md](../../REVIEW.md); `STATUS.md` updated.
 
 ## Risks & Mitigations
 | Risk | Impact | Mitigation |
@@ -165,7 +167,7 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 | Production hosting and database not yet decided | Late surprises in deployment | Decide in M6 at the latest (T44); keep config environment-driven from day one. |
 
 ## Open Items
-Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1.
+Carried from [spec.md](../../spec.md) Open Questions and from planning. None blocks M1.
 
 | Item | Needed by | Notes |
 |------|-----------|-------|
@@ -189,12 +191,12 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 - 2026-12-18 — Eventbrite deferred to post-MVP unless API access is confirmed — restricted public search; avoids blocking M2.
 - 2026-12-18 — Geocoding proxied and cached via the API — respects Nominatim's usage policy and keeps user location off the client's direct third-party calls.
 - 2026-12-18 — Ingestion runs as hosted services inside the API — simplest for MVP; can be split out later if needed.
-- 2026-12-18 — Visual style: professional card grid (Facebook-like light canvas and blue, Amazon-like navy header, orange accent and yellow primary button), after mockup 3 was judged too bright. Mockup 4 is the reference; tokens and rules in [BRAND.md](BRAND.md) — gives the build one agreed look and avoids restyling later.
+- 2026-12-18 — Visual style: professional card grid (Facebook-like light canvas and blue, Amazon-like navy header, orange accent and yellow primary button), after mockup 3 was judged too bright. Mockup 4 is the reference; tokens and rules in [BRAND.md](../../BRAND.md) — gives the build one agreed look and avoids restyling later.
 - 2026-12-18 — Mockup 4 is responsive (phone, tablet, desktop) and is the layout reference for T9/T12 — mobile was a defect in the first version and should not regress.
 - 2026-12-18 — Known mockup color contrast shortfalls are fixed at build time (T12, T42) via BRAND.md, not by editing the mockup — keeps the mockup as the approved visual reference.
 - 2026-12-18 — Repository layout documented in Project Structure: an API project, one `src/FunFinder.Api.Tests` project (integration and unit folders) and a `src/FunFinder.Web/` SPA — one backend test project keeps the MVP simple while separating HTTP-level tests from pure logic tests; split later if it grows.
 - 2026-12-18 — Single backend project with folder boundaries (no separate Core/Infrastructure projects yet) — less ceremony for an MVP; the pure `Ranking/` folder can be extracted later.
-- 2026-12-18 — Spec decisions (US launch, Identity, Leaflet + Nominatim, `geography` type, 8 categories, trust after 3 approvals) are in the Resolved Decisions table in [spec.md](spec.md).
+- 2026-12-18 — Spec decisions (US launch, Identity, Leaflet + Nominatim, `geography` type, 8 categories, trust after 3 approvals) are in the Resolved Decisions table in [spec.md](../../spec.md).
 - 2026-12-21 — Distances and the radius are in miles (default 25) end to end, API included — US launch audience; a single unit avoids conversions in the UI. Old saved `radiusKm` settings are ignored rather than migrated.
 - 2026-12-21 — Default starting city is Washington, DC, replacing the "ask for location first" screen — a new visitor sees results immediately (intent: useful within seconds); the location can still be changed from the header.
 - 2026-12-21 — Initial test data lives in `data/seeding/dc-seed-data.csv` and is loaded by the `seed-events` skill only into an empty database, in one transaction — protects existing data; the Development startup sample data (Chicago, New York, Austin) is unchanged and, if present, makes the skill skip.

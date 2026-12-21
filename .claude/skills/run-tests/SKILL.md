@@ -5,7 +5,7 @@ description: Run all FunFinder checks - backend build with warnings as errors, b
 
 # Run tests
 
-Runs the project's definition-of-done gate (see `docs/plan.md` Testing Strategy) and reports pass/fail per step. Do not fix failures unless asked; report them.
+Runs the project's definition-of-done gate (see `docs/changes/mvp/plan.md` Testing Strategy) and reports pass/fail per step. Do not fix failures unless asked; report them.
 
 ## Prerequisites
 - SQL Server Express service `MSSQL$SQLEXPRESS` must be running (backend integration tests use the real database `FunFinder_Test`, which the tests drop and recreate). Check with `Get-Service 'MSSQL$SQLEXPRESS'`. If stopped, tell the user (starting it needs admin rights) and still run the web steps.

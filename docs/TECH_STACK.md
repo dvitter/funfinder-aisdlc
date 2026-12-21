@@ -84,6 +84,9 @@ The two are built, tested, and deployed independently and communicate only throu
 | Lint (Web) | ESLint | `npm run lint` |
 | Format (API) | `dotnet format` | `dotnet format` |
 | Format (Web) | Prettier | `npm run format` |
+| Check (quick) | Node runner `src/FunFinder.Web/scripts/check-quick.mjs` | `npm run check:quick` (from `src/FunFinder.Web`): Prettier check, ESLint, `tsc`, backend build, web and backend tests, gitleaks; no end-to-end tests |
+| Git hooks | Lefthook (`lefthook.yml`, dev dependency of `src/FunFinder.Web`; `npm install` installs the hook) | pre-commit: format staged files, then lint, types and gitleaks; no tests |
+| Secret scan | gitleaks (installed separately: `winget install Gitleaks.Gitleaks`) | `node scripts/gitleaks.mjs [--staged]` |
 | Migrations | EF Core tools | `dotnet ef migrations add <Name>` / `dotnet ef database update` |
 | Run (API) | .NET SDK | `dotnet run --project src/FunFinder.Api` |
 | Run (Web) | Vite | `npm run dev` |

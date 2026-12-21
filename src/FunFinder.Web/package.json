@@ -11,7 +11,10 @@
     "test": "node scripts/test-all.mjs",
     "format": "prettier --write src",
     "test:unit": "vitest run",
-    "test:e2e": "npm --prefix ../e2e test"
+    "test:e2e": "npm --prefix ../e2e test",
+    "check:quick": "node scripts/check-quick.mjs",
+    "format:check": "prettier --check src",
+    "prepare": "lefthook install"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
@@ -35,6 +38,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
+    "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",

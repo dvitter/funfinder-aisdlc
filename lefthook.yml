@@ -1,0 +1,32 @@
+# Git hooks (Lefthook, installed from src/FunFinder.Web). Fast on purpose: no tests.
+pre-commit:
+  commands:
+    format:
+      root: src/FunFinder.Web/
+      glob: "src/FunFinder.Web/src/**/*.{ts,tsx,css,json}"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+      priority: 1
+    lint:
+      root: src/FunFinder.Web/
+      glob: "src/FunFinder.Web/src/**/*.{ts,tsx}"
+      run: npx eslint {staged_files}
+      priority: 2
+    types:
+      root: src/FunFinder.Web/
+      glob: "src/FunFinder.Web/**/*.{ts,tsx}"
+      run: npx tsc -b
+      priority: 2
+    gitleaks:
+      root: src/FunFinder.Web/
+      run: node scripts/gitleaks.mjs --staged
+      priority: 2
+    cs-format:
+      glob: "*.cs"
+      run: dotnet format FunFinder.sln --include {staged_files}
+      stage_fixed: true
+      priority: 1
+    cs-build:
+      glob: "*.cs"
+      run: dotnet build -warnaserror --nologo -v q
+      priority: 2

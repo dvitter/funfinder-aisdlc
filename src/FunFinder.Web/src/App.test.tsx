@@ -87,7 +87,13 @@ describe('Discover page', () => {
   it('falls back to Washington, DC when saved settings have no place', async () => {
     localStorage.setItem(
       'funfinder.settings.v1',
-      JSON.stringify({ place: null, radiusMiles: 10, preset: 'today', custom: { from: '', to: '' }, categories: [] }),
+      JSON.stringify({
+        place: null,
+        radiusMiles: 10,
+        preset: 'today',
+        custom: { from: '', to: '' },
+        categories: [],
+      }),
     );
     renderApp(<App />);
     expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
@@ -110,7 +116,13 @@ describe('Discover page', () => {
     );
     expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
     expect(api.searchItems).toHaveBeenCalledWith(
-      expect.objectContaining({ lat: 41.88, lng: -87.63, radiusMiles: 25, categories: [], page: 1 }),
+      expect.objectContaining({
+        lat: 41.88,
+        lng: -87.63,
+        radiusMiles: 25,
+        categories: [],
+        page: 1,
+      }),
       expect.anything(),
     );
   });
