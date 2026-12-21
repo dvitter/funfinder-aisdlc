@@ -12,9 +12,15 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,
-  reporter: [['list']],
+  // In CI, write an HTML report (uploaded on failure) and use the Google Chrome installed on the runner.
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   use: { baseURL: `http://localhost:${WEB_PORT}`, trace: 'retain-on-failure' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], channel: process.env.CI ? 'chrome' : undefined },
+    },
+  ],
   webServer: [
     {
       command: 'node reset-db.mjs && dotnet run --project ../FunFinder.Api --no-launch-profile',

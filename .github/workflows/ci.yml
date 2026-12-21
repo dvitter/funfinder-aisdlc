@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # gitleaks scans the full history
+
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -O "${base}/${file}" -O "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${file}\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum --check
+          sudo tar -xzf "${file}" -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Scan the repo for secrets (all commits and the working tree)
+        run: node src/FunFinder.Web/scripts/gitleaks.mjs
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: |
+            src/FunFinder.Web/package-lock.json
+            src/e2e/package-lock.json
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install web dependencies
+        run: npm ci
+        working-directory: src/FunFinder.Web
+
+      - name: Install end-to-end test dependencies
+        run: npm ci
+        working-directory: src/e2e
+
+      # The end-to-end tests use the Google Chrome that is already on the runner (see playwright.config.ts).
+      - name: Run all checks
+        run: npm run check
+        working-directory: src/FunFinder.Web
+
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            src/e2e/playwright-report/
+            src/e2e/test-results/
+          if-no-files-found: ignore
