@@ -270,3 +270,22 @@ describe('Item detail page', () => {
     expect(await screen.findByRole('heading', { name: /could not find/ })).toBeInTheDocument();
   });
 });
+
+describe('Dark mode toggle', () => {
+  it.each([
+    ['Discover', '/'],
+    ['Item detail', '/items/abc'],
+    ['not-found', '/nowhere'],
+  ])('is in the header on the %s page', async (_name, route) => {
+    renderApp(<App />, route);
+    expect(await screen.findByRole('button', { name: 'Dark mode' })).toBeInTheDocument();
+  });
+
+  it('keeps the mode when moving between pages', async () => {
+    renderApp(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Dark mode' }));
+    await userEvent.click(await screen.findByRole('link', { name: 'View details for Jazz Night' }));
+    expect(await screen.findByRole('button', { name: 'Dark mode', pressed: true })).toBeVisible();
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+});

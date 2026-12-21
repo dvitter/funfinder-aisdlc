@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { ItemSummary } from '../api/client';
 import {
   categoryIcon,
-  categoryTint,
+  categoryTintClass,
   formatDistance,
   formatEventTime,
   formatSightAvailability,
@@ -14,7 +14,7 @@ export default function ItemCard({ item }: { item: ItemSummary }) {
 
   return (
     <li className="card ev">
-      <div className="img" style={{ background: categoryTint(item.categoryId) }}>
+      <div className={`img ${categoryTintClass(item.categoryId)}`}>
         <span aria-hidden="true">{categoryIcon(item.category)}</span>
         <span className="badge">{item.category}</span>
       </div>

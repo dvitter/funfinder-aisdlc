@@ -15,7 +15,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue-d);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -51,13 +51,13 @@ button {
   gap: 16px;
   padding: 8px 24px;
   background: var(--nav);
-  color: #fff;
+  color: var(--on-nav);
 }
 .logo {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.3px;
-  color: #fff;
+  color: var(--on-nav);
   text-decoration: none;
 }
 .logo b {
@@ -69,15 +69,32 @@ button {
   border: 0;
   border-radius: var(--radius-btn);
   background: transparent;
-  color: #ccc;
+  color: var(--on-nav-mut);
   text-align: left;
   font-size: 12px;
   line-height: 1.2;
 }
 .loc-btn b {
   display: block;
-  color: #fff;
+  color: var(--on-nav);
   font-size: 14px;
+}
+.theme-toggle {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--on-nav-mut);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--on-nav);
+  font-size: 13px;
+}
+.theme-toggle[aria-pressed='true'] {
+  border-color: var(--on-nav);
+  font-weight: 700;
+}
+.theme-toggle[aria-pressed='true']::before {
+  content: '\2713\00a0';
 }
 .loc-panel {
   position: absolute;
@@ -93,7 +110,7 @@ button {
   gap: 22px;
   padding: 7px 24px;
   background: var(--nav2);
-  color: #fff;
+  color: var(--on-nav);
   font-size: 13px;
 }
 .sub a {
@@ -101,7 +118,7 @@ button {
   align-items: center;
   min-height: 44px;
   padding: 0;
-  color: #fff;
+  color: var(--on-nav);
   text-decoration: none;
 }
 .sub a[aria-current='page'] {
@@ -112,12 +129,12 @@ footer.foot {
   margin-top: 20px;
   padding: 18px;
   background: var(--nav2);
-  color: #ccc;
+  color: var(--on-nav-mut);
   text-align: center;
   font-size: 12px;
 }
 footer.foot a {
-  color: #fff;
+  color: var(--on-nav);
 }
 
 /* Layout */
@@ -213,8 +230,10 @@ input[type='text'],
 input[type='datetime-local'] {
   min-height: 40px;
   padding: 6px 10px;
-  border: 1px solid #8a8d91;
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-btn);
+  background: var(--field-bg);
+  color: var(--field-ink);
   font: inherit;
 }
 
@@ -226,13 +245,13 @@ input[type='datetime-local'] {
   border: 0;
   border-radius: var(--radius-btn);
   background: var(--blue-d);
-  color: #fff;
+  color: var(--on-blue);
   font-weight: 600;
   text-decoration: none;
   text-align: center;
 }
 .btn.sec {
-  background: #e4e6eb;
+  background: var(--seg-bg);
   color: var(--ink);
 }
 .btn:disabled {
@@ -265,7 +284,7 @@ input[type='datetime-local'] {
   display: inline-flex;
   padding: 2px;
   border-radius: var(--radius-btn);
-  background: #e4e6eb;
+  background: var(--seg-bg);
 }
 .tog button {
   min-height: 44px;
@@ -277,7 +296,7 @@ input[type='datetime-local'] {
   font-weight: 600;
 }
 .tog button[aria-pressed='true'] {
-  background: #fff;
+  background: var(--seg-on);
   color: var(--blue-t);
 }
 
@@ -308,7 +327,7 @@ input[type='datetime-local'] {
   left: 8px;
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgb(255 255 255 / 94%);
+  background: var(--badge-bg);
   color: var(--ink);
   font-size: 11px;
   font-weight: 700;
@@ -359,7 +378,7 @@ input[type='datetime-local'] {
   border: 1px solid var(--cta-b);
   border-radius: var(--radius-pill);
   background: var(--cta);
-  color: #0f1111;
+  color: var(--cta-ink);
   font-weight: 500;
   text-align: center;
   text-decoration: none;
@@ -404,7 +423,58 @@ input[type='datetime-local'] {
   margin: 0;
 }
 .error {
-  color: #b3261e;
+  color: var(--error);
+}
+
+/* Map: marker colors, and popup and zoom controls over the tiles (tokens only). */
+.marker-me {
+  fill: var(--marker-me);
+  stroke: var(--marker-me);
+}
+.marker-item {
+  fill: var(--marker-item);
+  stroke: var(--marker-item-line);
+}
+.map .leaflet-popup-content-wrapper,
+.map .leaflet-popup-tip {
+  background: var(--map-popup-bg);
+  color: var(--map-popup-ink);
+}
+.map .leaflet-popup-content a {
+  color: var(--map-popup-link);
+}
+.map .leaflet-bar a {
+  background-color: var(--map-ctl-bg);
+  color: var(--map-ctl-ink);
+}
+.map .leaflet-bar a:hover,
+.map .leaflet-bar a:focus {
+  background-color: var(--map-ctl-hover);
+}
+/* A zoom button at its limit keeps Leaflet's disabled look, now from tokens. Must follow the hover rule. */
+.map .leaflet-bar a.leaflet-disabled {
+  background-color: var(--map-ctl-off-bg);
+  color: var(--map-ctl-off-ink);
+}
+
+/* Category tints behind the card icon. */
+.tint-0 {
+  background: var(--tint-0);
+}
+.tint-1 {
+  background: var(--tint-1);
+}
+.tint-2 {
+  background: var(--tint-2);
+}
+.tint-3 {
+  background: var(--tint-3);
+}
+.tint-4 {
+  background: var(--tint-4);
+}
+.tint-5 {
+  background: var(--tint-5);
 }
 
 /* Tablet */
@@ -451,7 +521,7 @@ input[type='datetime-local'] {
     font-weight: 600;
   }
   .cats .chk:focus-within {
-    outline: 2px solid var(--blue-d);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   .cats .chk.sel::before {

@@ -29,7 +29,7 @@ export default function ResultsMap({ place, items }: { place: Place; items: Item
         <CircleMarker
           center={[place.lat, place.lng]}
           radius={7}
-          pathOptions={{ color: '#0a58ca', fillColor: '#0a58ca', fillOpacity: 1 }}
+          pathOptions={{ className: 'marker-me', fillOpacity: 1 }}
         >
           <Popup>You are here</Popup>
         </CircleMarker>
@@ -38,7 +38,7 @@ export default function ResultsMap({ place, items }: { place: Place; items: Item
             key={i.id}
             center={[i.lat, i.lng]}
             radius={9}
-            pathOptions={{ color: '#b45f00', fillColor: '#ff9900', fillOpacity: 0.9 }}
+            pathOptions={{ className: 'marker-item', fillOpacity: 0.9 }}
           >
             <Popup>
               <strong>{i.title}</strong>

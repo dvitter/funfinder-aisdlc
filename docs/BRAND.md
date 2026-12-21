@@ -42,6 +42,30 @@ Implement as CSS custom properties (names match the mockup).
 - One yellow button per card. Do not place yellow and blue primary buttons side by side.
 - Category image tiles use pale tints (`#e7eefc`, `#e6f4ea`, `#fff3e0`, `#e3f2fd`, `#fce4ec`, `#e0f2f1`), one per category. Never saturated fills or gradients.
 
+## Dark mode
+A manual toggle in the header switches `<html data-theme="dark">` ([spec.md](spec.md) FR-12). Light is the default. Only colors change: `tokens.css` has one set of values per mode, and components read the tokens, so there are no per-component dark overrides. Every color token has a dark value (a unit test checks this), and a unit test checks the WCAG AA contrast of the text, link, button and focus pairs in both modes.
+
+| Token | Dark | Note |
+|-------|------|------|
+| `--nav` / `--nav2` | `#0b0f14` / `#151c24` | Header; sub-navigation and footer. Text on them stays white (`--on-nav`) |
+| `--bg` | `#121417` | Page background, inactive pills |
+| `--card` | `#1c1f24` | Cards, panels, map popup |
+| `--ink` / `--mut` | `#e4e6eb` / `#a8abb0` | Primary and secondary text |
+| `--line` | `#3a3d42` | Dividers and borders |
+| `--blue-d` | `#166fe5` | Unchanged: still the fill for white-on-blue buttons |
+| `--blue-t` / `--blue-l` | `#8ab4ff` / `#1c3050` | Selected pills and tags: light blue text on a deep blue fill |
+| `--focus` | `#6aa9ff` | Focus ring (`--blue-d` in light mode) |
+| `--link` | `#4fc3d9` | Source links |
+| `--success` / `--error` / `--favorite` | `#4cc572` / `#ff8a80` / `#ff6b81` | Lighter so they read on dark cards |
+| `--seg-bg` / `--seg-on` | `#2a2e34` / `#3a3f46` | List/Map toggle and secondary button |
+| `--tint-0`..`--tint-5` | deep tints of the six pale light tints | Card image area. Still one per category, no gradients |
+
+Unchanged in dark mode: the yellow CTA with its dark text, the orange `--star`, the wordmark, and the map markers.
+
+**Map.** The OpenStreetMap tiles stay light in both modes. Markers keep their colors so they read on the tiles. The popup and the zoom buttons use the dark tokens (a zoom button at its limit keeps a dimmed look in both modes), and the attribution stays as it is over the tiles.
+
+**Toggle.** A bordered button in the header, labelled "Dark mode", with `aria-pressed` and a check mark when on (not color alone). 44 px tall.
+
 ## Typography
 - System font stack: `system-ui, "Segoe UI", Helvetica, Arial, sans-serif`. No web fonts (speed, privacy).
 - Base 14 px (15 px on phones). Line height 1.4.
@@ -82,5 +106,4 @@ Checked against the mockup colors. Fix these when building, not in the mockup:
 ## Not decided
 - Whether to use a UI component library or plain CSS with these tokens (plan Open Item, T7). Whichever is chosen must be able to reproduce these tokens.
 - A logo mark, favicon and app icon.
-- Dark mode (not in the MVP).
 - Final map styling (Leaflet with OSM tiles; see [spec.md](spec.md)).

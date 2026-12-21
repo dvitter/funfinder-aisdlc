@@ -2,9 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FunFinder</title>
+    <script>
+      // Apply the saved color mode before the first paint so a dark-mode visitor never sees a light flash.
+      // Keep the key in step with THEME_KEY in src/hooks/useTheme.tsx.
+      try {
+        if (localStorage.getItem('funfinder.theme.v1') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        /* storage blocked: stay light */
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

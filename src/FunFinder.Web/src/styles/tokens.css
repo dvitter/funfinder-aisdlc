@@ -17,6 +17,44 @@
   --star: #ff9900;
   --success: #0a7d2c;
   --favorite: #e41e3f;
+  --error: #b3261e;
+  --focus: var(--blue-d);
+
+  /* Text and fills that sit on the dark header/footer and on blue buttons. */
+  --on-nav: #fff;
+  --on-nav-mut: #ccc;
+  --on-blue: #fff;
+  --cta-ink: #0f1111;
+
+  /* Segmented control, secondary button, form fields, card badge. */
+  --seg-bg: #e4e6eb;
+  --seg-on: #fff;
+  --field-bg: #fff;
+  --field-ink: #000;
+  --field-border: #8a8d91;
+  --badge-bg: rgb(255 255 255 / 94%);
+
+  /* Pale category tints behind the card icon (one per category). */
+  --tint-0: #e7eefc;
+  --tint-1: #e6f4ea;
+  --tint-2: #fff3e0;
+  --tint-3: #e3f2fd;
+  --tint-4: #fce4ec;
+  --tint-5: #e0f2f1;
+
+  /* Map: markers, and the popup and zoom controls drawn over the (always light) tiles. */
+  --marker-me: #0a58ca;
+  --marker-item: #ff9900;
+  --marker-item-line: #b45f00;
+  --map-popup-bg: #fff;
+  --map-popup-ink: #333;
+  --map-popup-link: #0078a8;
+  --map-ctl-bg: #fff;
+  --map-ctl-hover: #f4f4f4;
+  --map-ctl-ink: #000;
+  --map-ctl-off-bg: #f4f4f4;
+  --map-ctl-off-ink: #bbb;
+  color-scheme: light;
 
   --radius-card: 8px;
   --radius-btn: 6px;
@@ -26,6 +64,63 @@
   --pad: 16px;
   --max-width: 1240px;
   --font: system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* Dark mode: only colors change. Every token above that holds a color has a dark value here. */
+:root[data-theme='dark'] {
+  --nav: #0b0f14;
+  --nav2: #151c24;
+  --bg: #121417;
+  --card: #1c1f24;
+  --ink: #e4e6eb;
+  --mut: #a8abb0;
+  --line: #3a3d42;
+  --blue: #4599ff;
+  --blue-d: #166fe5;
+  --blue-t: #8ab4ff;
+  --blue-l: #1c3050;
+  --link: #4fc3d9;
+  --cta: #ffd814;
+  --cta-b: #fcd200;
+  --star: #ff9900;
+  --success: #4cc572;
+  --favorite: #ff6b81;
+  --error: #ff8a80;
+  --focus: #6aa9ff;
+
+  --on-nav: #fff;
+  --on-nav-mut: #ccc;
+  --on-blue: #fff;
+  --cta-ink: #0f1111;
+
+  --seg-bg: #2a2e34;
+  --seg-on: #3a3f46;
+  --field-bg: #121417;
+  --field-ink: #e4e6eb;
+  --field-border: #8a8d91;
+  --badge-bg: rgb(28 31 36 / 94%);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 50%);
+
+  --tint-0: #1f2a44;
+  --tint-1: #1d3326;
+  --tint-2: #3a2b14;
+  --tint-3: #17304a;
+  --tint-4: #3d1f2b;
+  --tint-5: #153331;
+
+  /* The map tiles stay light, so the markers keep their colors; the popup and controls follow the mode. */
+  --marker-me: #0a58ca;
+  --marker-item: #ff9900;
+  --marker-item-line: #b45f00;
+  --map-popup-bg: #1c1f24;
+  --map-popup-ink: #e4e6eb;
+  --map-popup-link: #4fc3d9;
+  --map-ctl-bg: #1c1f24;
+  --map-ctl-hover: #2a2e34;
+  --map-ctl-ink: #e4e6eb;
+  --map-ctl-off-bg: #16181c;
+  --map-ctl-off-ink: #6b6f76;
+  color-scheme: dark;
 }
 
 @media (max-width: 600px) {
