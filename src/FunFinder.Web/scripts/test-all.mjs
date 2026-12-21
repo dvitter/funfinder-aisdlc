@@ -9,8 +9,8 @@ const repoRoot = path.resolve(webDir, '../..');
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 const suites = [
-  { name: 'Web unit tests (Vitest)', cmd: npm, args: ['run', 'test:unit'], cwd: webDir },
-  { name: 'Backend unit + integration tests (xUnit)', cmd: 'dotnet', args: ['test'], cwd: repoRoot },
+  { name: 'Web unit tests with coverage (Vitest)', cmd: npm, args: ['run', 'test:coverage'], cwd: webDir },
+  { name: 'Backend unit + integration tests with coverage (xUnit)', cmd: npm, args: ['run', 'test:backend'], cwd: webDir },
   { name: 'End-to-end tests (Playwright)', cmd: npm, args: ['test'], cwd: path.join(repoRoot, 'src/e2e') },
 ];
 

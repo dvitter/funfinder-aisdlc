@@ -1,0 +1,11 @@
+# Extends the default gitleaks rules. Local files that are not committed are not scanned.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "git-ignored local secrets file and generated or installed folders"
+paths = [
+  '''(^|/)\.env$''',
+  '''(^|/)node_modules/''',
+  '''(^|/)(bin|obj|dist|coverage|test-results)/''',
+]

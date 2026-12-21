@@ -44,15 +44,30 @@ public static class SeedData
 
         Item Ev(string title, string cat, double lat, double lng, double startHours, double durationHours, double pop, string venue) => new()
         {
-            Type = ItemType.Event, Title = title, CategoryId = cats[cat], Location = Point(lat, lng), VenueName = venue,
-            StartsAt = now.AddHours(startHours), EndsAt = now.AddHours(startHours + durationHours), Popularity = pop,
-            Source = source, SourceUrl = "https://example.com/events", Description = $"{title} at {venue}.",
+            Type = ItemType.Event,
+            Title = title,
+            CategoryId = cats[cat],
+            Location = Point(lat, lng),
+            VenueName = venue,
+            StartsAt = now.AddHours(startHours),
+            EndsAt = now.AddHours(startHours + durationHours),
+            Popularity = pop,
+            Source = source,
+            SourceUrl = "https://example.com/events",
+            Description = $"{title} at {venue}.",
         };
         Item Sight(string title, string cat, double lat, double lng, string? hours, string tz, double pop) => new()
         {
-            Type = ItemType.Sight, Title = title, CategoryId = cats[cat], Location = Point(lat, lng),
-            OpeningHours = hours, TimeZoneId = tz, Popularity = pop, Source = source,
-            SourceUrl = "https://example.com/sights", Description = $"{title}.",
+            Type = ItemType.Sight,
+            Title = title,
+            CategoryId = cats[cat],
+            Location = Point(lat, lng),
+            OpeningHours = hours,
+            TimeZoneId = tz,
+            Popularity = pop,
+            Source = source,
+            SourceUrl = "https://example.com/sights",
+            Description = $"{title}.",
         };
 
         db.Items.AddRange(

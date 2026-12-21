@@ -79,14 +79,18 @@ The two are built, tested, and deployed independently and communicate only throu
 | Test (API) | xUnit via `dotnet test` | `dotnet test` |
 | Test (Web unit) | Vitest | `npm run test:unit` |
 | Test (E2E) | Playwright Test | `npm run test:e2e` (from `src/FunFinder.Web`) or `npm test` in `src/e2e` |
-| Test (all) | Node runner `src/FunFinder.Web/scripts/test-all.mjs` | `npm test` (from `src/FunFinder.Web`): runs web unit, `dotnet test` and E2E; fails if any fails |
+| Test (all) | Node runner `src/FunFinder.Web/scripts/test-all.mjs` | `npm test` (from `src/FunFinder.Web`): runs web unit and backend tests (both with 80% coverage thresholds) and E2E; fails if any fails |
 | Lint (API) | .NET analyzers (warnings as errors) | `dotnet build -warnaserror` |
 | Lint (Web) | ESLint | `npm run lint` |
 | Format (API) | `dotnet format` | `dotnet format` |
-| Format (Web) | Prettier | `npm run format` |
-| Check (quick) | Node runner `src/FunFinder.Web/scripts/check-quick.mjs` | `npm run check:quick` (from `src/FunFinder.Web`): Prettier check, ESLint, `tsc`, backend build, web and backend tests, gitleaks; no end-to-end tests |
+| Format (Web) | Prettier | `npm run format` (also runs `dotnet format`) |
+| Check (all) | Node runner `src/FunFinder.Web/scripts/check.mjs`; rules in [STANDARDS.md](STANDARDS.md) | `npm run check` (from `src/FunFinder.Web`): Prettier check, ESLint (recommended TypeScript, React Hooks and `jsx-a11y` rules; complexity <= 15), `tsc`, `dotnet format --verify-no-changes`, `dotnet build -warnaserror` (analyzers; CA1502 complexity <= 15 via `CodeMetricsConfig.txt`), gitleaks (all commits and the working tree; `.gitleaks.toml` allows the git-ignored `.env`), web unit tests with >= 80% coverage, backend tests with >= 80% line and branch coverage, end-to-end tests |
+| Check (quick) | Same runner with `--quick` | `npm run check:quick`: everything in `npm run check` except the end-to-end tests |
 | Git hooks | Lefthook (`lefthook.yml`, dev dependency of `src/FunFinder.Web`; `npm install` installs the hook) | pre-commit: format staged files, then lint, types and gitleaks; no tests |
 | Secret scan | gitleaks (installed separately: `winget install Gitleaks.Gitleaks`) | `node scripts/gitleaks.mjs [--staged]` |
+| Accessibility lint | `eslint-plugin-jsx-a11y` (dev dependency; an `overrides` entry in `package.json` lets it run on ESLint 10, which its peer range does not list yet) | part of `npm run lint` |
+| Coverage (web) | `@vitest/coverage-v8` (dev dependency) | `npm run test:coverage`; thresholds of 80% in `vite.config.ts` |
+| Coverage (backend) | `coverlet.collector` (already in the test project); `coverage.runsettings` excludes generated migrations | `npm run test:backend` (`scripts/backend-tests.mjs`): runs `dotnet test` with coverage and fails below 80% line or branch coverage of `FunFinder.Api` |
 | Migrations | EF Core tools | `dotnet ef migrations add <Name>` / `dotnet ef database update` |
 | Run (API) | .NET SDK | `dotnet run --project src/FunFinder.Api` |
 | Run (Web) | Vite | `npm run dev` |

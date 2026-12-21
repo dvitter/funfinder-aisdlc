@@ -44,7 +44,7 @@ Windows is assumed (the seed script and some tooling use PowerShell).
 - [.NET SDK](https://dotnet.microsoft.com/download) able to build `net10.0`
 - [Node.js](https://nodejs.org/) and npm
 - SQL Server Express with the default instance name `SQLEXPRESS`; the Windows service `MSSQL$SQLEXPRESS` must be running
-- [gitleaks](https://github.com/gitleaks/gitleaks): `winget install Gitleaks.Gitleaks` (used by the pre-commit hook and `npm run check:quick`)
+- [gitleaks](https://github.com/gitleaks/gitleaks): `winget install Gitleaks.Gitleaks` (used by the pre-commit hook and `npm run check`)
 
 ### 1. Install dependencies
 
@@ -95,8 +95,9 @@ Run the npm commands from `src/FunFinder.Web`.
 | Command | What it does |
 |---------|--------------|
 | `npm test` | All tests: web unit (Vitest), backend (`dotnet test`) and end-to-end (Playwright). Needs SQL Server running; it uses the databases `FunFinder_Test` and `FunFinder_E2E`, which it recreates. |
-| `npm run check:quick` | Everything except end-to-end: Prettier check, ESLint, `tsc`, backend build with warnings as errors, unit and backend tests, gitleaks |
-| `npm run lint` / `npm run format` | ESLint / Prettier (write) |
+| `npm run check` | Everything in [docs/STANDARDS.md](docs/STANDARDS.md): format, lint (with accessibility and complexity rules), types, secret scan, tests with 80% coverage (web and backend), and end-to-end |
+| `npm run check:quick` | The same without end-to-end |
+| `npm run lint` / `npm run format` | ESLint / Prettier and `dotnet format` (write) |
 | `dotnet build -warnaserror` (repo root) | Backend build and analyzers |
 
 ## Project documents

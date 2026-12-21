@@ -19,15 +19,27 @@ public static class TestData
 
         Item Event(string title, double latOffset, double startH, double endH, Category? cat = null, ItemStatus status = ItemStatus.Approved) => new()
         {
-            Type = ItemType.Event, Title = title, Category = cat ?? music, Source = source, Status = status,
+            Type = ItemType.Event,
+            Title = title,
+            Category = cat ?? music,
+            Source = source,
+            Status = status,
             Location = SeedData.Point(ApiFactory.OriginLat + latOffset, ApiFactory.OriginLng),
-            StartsAt = now.AddHours(startH), EndsAt = now.AddHours(endH), Popularity = 0.5,
+            StartsAt = now.AddHours(startH),
+            EndsAt = now.AddHours(endH),
+            Popularity = 0.5,
             SourceUrl = "https://example.com/e",
         };
         Item Sight(string title, string? hours, string? tz, double latOffset = 0.01) => new()
         {
-            Type = ItemType.Sight, Title = title, Category = food, Source = source, OpeningHours = hours, TimeZoneId = tz,
-            Location = SeedData.Point(ApiFactory.OriginLat + latOffset, ApiFactory.OriginLng), Popularity = 0.5,
+            Type = ItemType.Sight,
+            Title = title,
+            Category = food,
+            Source = source,
+            OpeningHours = hours,
+            TimeZoneId = tz,
+            Location = SeedData.Point(ApiFactory.OriginLat + latOffset, ApiFactory.OriginLng),
+            Popularity = 0.5,
             SourceUrl = "https://example.com/s",
         };
 

@@ -9,12 +9,15 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node scripts/test-all.mjs",
-    "format": "prettier --write src",
+    "format": "prettier --write src && dotnet format ../../FunFinder.sln",
     "test:unit": "vitest run",
     "test:e2e": "npm --prefix ../e2e test",
-    "check:quick": "node scripts/check-quick.mjs",
+    "check:quick": "node scripts/check.mjs --quick",
     "format:check": "prettier --check src",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "check": "node scripts/check.mjs",
+    "test:coverage": "vitest run --coverage",
+    "test:backend": "node scripts/backend-tests.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
@@ -34,7 +37,9 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
@@ -44,5 +49,10 @@
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
   }
 }
