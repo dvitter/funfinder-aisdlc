@@ -43,8 +43,8 @@ jobs:
         run: npm ci
         working-directory: src/FunFinder.Web
 
-      # There is no SQL Server on the runner, so the backend and end-to-end tests (which need one) are skipped.
-      # Run them locally with `npm run check`.
-      - name: Run checks that do not need SQL Server
-        run: npm run check -- --no-sql
+      # CI runs the quick check (no end-to-end tests). There is no SQL Server on the runner, so the
+      # backend tests (which need one) are skipped too. Run everything locally with `npm run check`.
+      - name: Run the quick checks that do not need SQL Server
+        run: npm run check:quick -- --no-sql
         working-directory: src/FunFinder.Web

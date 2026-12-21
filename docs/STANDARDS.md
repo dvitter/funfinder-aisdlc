@@ -9,4 +9,4 @@ Add npm run check, which runs all of these and fails if any of them fails:
 
 ## CI (GitHub Actions)
 
-CI runs `npm run check -- --no-sql`. There is no SQL Server outside development, so GitHub skips the backend tests (xUnit, including the integration tests and the 80% backend coverage gate) and the end-to-end tests (Playwright), and installs no end-to-end dependencies. Everything else in `npm run check` runs in CI. Run the full `npm run check` locally, where SQL Server is available, before declaring a task done.
+CI runs `npm run check:quick -- --no-sql`: the quick check, which leaves out the end-to-end tests (Playwright), and installs no end-to-end dependencies. There is also no SQL Server outside development, so GitHub skips the backend tests (xUnit, including the integration tests and the 80% backend coverage gate). Everything else in `npm run check` runs in CI. Run the full `npm run check` locally, where SQL Server is available, before declaring a task done.
