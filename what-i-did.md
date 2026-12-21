@@ -52,3 +52,11 @@
 21. Re-ran review again until important ones resolved.
 22. Asked "update the REVIEW.md file to add good code review practices and things to look for like security vulnerabilities with the APIs, redundant or unused code, and poor coding practices."
 23. Re-ran review.md with new checks.
+
+## Maintain
+Role: Product Owner (once we wrap the initial MVP)
+
+## Final tweaks to initial MVP
+1. Added dc-seed-data.csv to seed some events
+2. Created a skill to load the seed data /seed-events
+3. Changed KM to Miles, changed default radius to 25 miles, and changed the default location from Austin, TX to Washington, DC

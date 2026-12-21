@@ -15,7 +15,7 @@ public class ItemsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     private async Task<SearchResult> SearchAsync(string extra = "", int pageSize = 50, int page = 1)
     {
         using var client = factory.CreateClient();
-        var response = await client.GetAsync(new Uri($"/api/items?{Origin}&{Window}&radiusKm=10&pageSize={pageSize}&page={page}{extra}", UriKind.Relative));
+        var response = await client.GetAsync(new Uri($"/api/items?{Origin}&{Window}&radiusMiles=6&pageSize={pageSize}&page={page}{extra}", UriKind.Relative));
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<SearchResult>())!;
     }
@@ -46,7 +46,21 @@ public class ItemsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     public async Task Every_result_lies_within_the_radius()
     {
         var result = await SearchAsync();
-        Assert.All(result.Items, i => Assert.True(i.DistanceKm <= 10));
+        Assert.All(result.Items, i => Assert.True(i.DistanceMiles <= 6));
+    }
+
+    [Fact]
+    public async Task Default_radius_is_25_miles_and_distances_are_in_miles()
+    {
+        using var client = factory.CreateClient();
+        var response = await client.GetAsync(new Uri($"/api/items?{Origin}&{Window}&pageSize=50", UriKind.Relative));
+        response.EnsureSuccessStatusCode();
+        var result = (await response.Content.ReadFromJsonAsync<SearchResult>())!;
+
+        var near = result.Items.Single(i => i.Title == "E at 20 miles");
+        Assert.InRange(near.DistanceMiles, 19.5, 20.5);
+        Assert.DoesNotContain(result.Items, i => i.Title == "E at 30 miles");
+        Assert.All(result.Items, i => Assert.True(i.DistanceMiles <= 25));
     }
 
     [Fact]
@@ -104,8 +118,8 @@ public class ItemsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [Theory]
     [InlineData("lng=-87.63")]
     [InlineData("lat=95&lng=-87.63")]
-    [InlineData("lat=41.88&lng=-87.63&radiusKm=0")]
-    [InlineData("lat=41.88&lng=-87.63&radiusKm=101")]
+    [InlineData("lat=41.88&lng=-87.63&radiusMiles=0")]
+    [InlineData("lat=41.88&lng=-87.63&radiusMiles=101")]
     [InlineData("lat=41.88&lng=-87.63&from=2026-06-10T19:00:00Z&to=2026-06-10T15:00:00Z")]
     [InlineData("lat=41.88&lng=-87.63&from=2026-01-01T00:00:00Z&to=2026-06-10T15:00:00Z")]
     [InlineData("lat=41.88&lng=-87.63&page=0")]

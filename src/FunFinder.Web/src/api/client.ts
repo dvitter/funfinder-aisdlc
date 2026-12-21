@@ -21,7 +21,7 @@ export interface ItemSummary {
   endsAt: string | null;
   openingHours: string | null;
   openStatus: 'open' | 'unknown' | null;
-  distanceKm: number;
+  distanceMiles: number;
   score: number;
   sourceName: string | null;
   sourceAttribution: string | null;
@@ -66,7 +66,7 @@ export interface GeocodeResult {
 export interface SearchParams {
   lat: number;
   lng: number;
-  radiusKm: number;
+  radiusMiles: number;
   from: string;
   to: string;
   categories: number[];
@@ -101,7 +101,7 @@ export function searchItems(p: SearchParams, signal?: AbortSignal): Promise<Sear
   const q = new URLSearchParams({
     lat: String(p.lat),
     lng: String(p.lng),
-    radiusKm: String(p.radiusKm),
+    radiusMiles: String(p.radiusMiles),
     from: p.from,
     to: p.to,
     page: String(p.page),

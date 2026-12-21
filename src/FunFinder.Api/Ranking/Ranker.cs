@@ -7,19 +7,19 @@ public sealed record RankingWeights(double Time = 0.4, double Distance = 0.35, d
 public sealed record RankCandidate(
     bool IsEvent,
     DateTimeOffset? StartsAt,
-    double DistanceKm,
+    double DistanceMiles,
     double Popularity,
     bool HoursUnknown);
 
 /// <summary>Pure, deterministic baseline ranker (anonymous results): time fit, proximity, popularity.</summary>
 public static class Ranker
 {
-    public static double Score(RankCandidate c, DateTimeOffset from, DateTimeOffset to, double radiusKm, RankingWeights weights)
+    public static double Score(RankCandidate c, DateTimeOffset from, DateTimeOffset to, double radiusMiles, RankingWeights weights)
     {
         ArgumentNullException.ThrowIfNull(c);
         ArgumentNullException.ThrowIfNull(weights);
 
-        var proximity = radiusKm <= 0 ? 0 : Clamp01(1 - (c.DistanceKm / radiusKm));
+        var proximity = radiusMiles <= 0 ? 0 : Clamp01(1 - (c.DistanceMiles / radiusMiles));
         var popularity = Clamp01(c.Popularity);
         return (weights.Time * TimeFit(c, from, to)) + (weights.Distance * proximity) + (weights.Popularity * popularity);
     }

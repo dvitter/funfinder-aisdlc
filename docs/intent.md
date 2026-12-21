@@ -5,7 +5,7 @@ I want an application that helps me find fun things to do in my free time, such 
 
 ## Goals
 - Show nearby events and sights that are open or happening when I'm free and that match my interests.
-- Let me set how far I'm willing to go (a configurable radius around my location).
+- Let me set how far I'm willing to go (a configurable radius around my location, measured in miles).
 - Be a public, responsive web app that works on phone and desktop without installing anything.
 - Aggregate events and sights from several sources: third-party APIs, web scraping, and user-submitted entries.
 - Learn from my behavior and feedback so recommendations improve over time.
@@ -43,6 +43,6 @@ Not yet decided, so not excluded: social features, and itinerary or routing.
 
 ## Open Questions
 - Are social features or itinerary/routing in scope later?
-- Which launch region(s) and data sources come first?
+- Which data sources come first? (Launch region decided: the United States, with Washington, DC as the default starting city.)
 - What moderation approach should user-submitted events use?
 - Should "open" cover both venue opening hours and event start times?

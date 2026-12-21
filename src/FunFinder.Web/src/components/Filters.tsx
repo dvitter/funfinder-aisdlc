@@ -61,13 +61,13 @@ export default function Filters({ categories }: { categories: Category[] }) {
           type="range"
           min={1}
           max={100}
-          value={settings.radiusKm}
-          onChange={(e) => update({ radiusKm: Number(e.target.value) })}
+          value={settings.radiusMiles}
+          onChange={(e) => update({ radiusMiles: Number(e.target.value) })}
         />
         <div className="range-labels">
-          <span>1 km</span>
-          <b>{settings.radiusKm} km</b>
-          <span>100 km</span>
+          <span>1 mi</span>
+          <b>{settings.radiusMiles} mi</b>
+          <span>100 mi</span>
         </div>
       </section>
       <section className="cats">

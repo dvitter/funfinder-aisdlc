@@ -28,6 +28,7 @@ public sealed record ItemDetail(
 public static class ItemEndpoints
 {
     public const int MaxWindowDays = 31;
+    public const double DefaultRadiusMiles = 25;
 
     public static IEndpointRouteBuilder MapItemEndpoints(this IEndpointRouteBuilder app)
     {
@@ -41,7 +42,7 @@ public static class ItemEndpoints
         TimeProvider clock,
         double? lat,
         double? lng,
-        double? radiusKm,
+        double? radiusMiles,
         DateTimeOffset? from,
         DateTimeOffset? to,
         [FromQuery] int[]? categories,
@@ -60,10 +61,10 @@ public static class ItemEndpoints
             errors["lng"] = ["lng is required and must be between -180 and 180."];
         }
 
-        var radius = radiusKm ?? 10;
+        var radius = radiusMiles ?? DefaultRadiusMiles;
         if (radius is < 1 or > 100)
         {
-            errors["radiusKm"] = ["radiusKm must be between 1 and 100."];
+            errors["radiusMiles"] = ["radiusMiles must be between 1 and 100."];
         }
 
         var start = from ?? clock.GetUtcNow();

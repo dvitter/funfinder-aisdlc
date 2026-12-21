@@ -14,7 +14,7 @@ export default function DiscoverPage() {
   const { settings } = useSettings();
   const [view, setView] = useState<'list' | 'map'>('list');
   const [page, setPage] = useState(1);
-  const { place, radiusKm, preset, custom, categories } = settings;
+  const { place, radiusMiles, preset, custom, categories } = settings;
 
   const categoriesQuery = useQuery({
     queryKey: ['categories'],
@@ -29,13 +29,13 @@ export default function DiscoverPage() {
   const enabled = place !== null && range !== null;
 
   const results = useQuery({
-    queryKey: ['items', place?.lat, place?.lng, radiusKm, from, to, categories, page],
+    queryKey: ['items', place?.lat, place?.lng, radiusMiles, from, to, categories, page],
     queryFn: ({ signal }) =>
       searchItems(
         {
           lat: place!.lat,
           lng: place!.lng,
-          radiusKm,
+          radiusMiles,
           from: from!,
           to: to!,
           categories,
@@ -49,7 +49,7 @@ export default function DiscoverPage() {
   });
 
   const totalPages = results.data ? Math.max(1, Math.ceil(results.data.total / PAGE_SIZE)) : 1;
-  const filterKey = `${place?.lat}${place?.lng}${radiusKm}${preset}${custom.from}${custom.to}${categories.join()}`;
+  const filterKey = `${place?.lat}${place?.lng}${radiusMiles}${preset}${custom.from}${custom.to}${categories.join()}`;
   const [lastKey, setLastKey] = useState(filterKey);
   if (lastKey !== filterKey) {
     setLastKey(filterKey);
@@ -93,7 +93,7 @@ export default function DiscoverPage() {
                       {results.data.total}
                       {results.data.truncated ? '+' : ''}
                     </b>{' '}
-                    results for <b>{PRESET_LABELS[preset]}</b> within <b>{radiusKm} km</b>
+                    results for <b>{PRESET_LABELS[preset]}</b> within <b>{radiusMiles} mi</b>
                   </>
                 ) : (
                   'Loading…'

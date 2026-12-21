@@ -27,6 +27,8 @@ funfinder-aisdlc/
 ├── FunFinder.sln                      # .NET solution: Api + Api.Tests
 ├── .editorconfig
 ├── .gitignore
+├── data/seeding/                      # dc-seed-data.csv: initial test data (loaded by the seed-events skill)
+├── .claude/skills/                    # project skills: run-funfinder, stop-funfinder, run-tests, seed-events
 ├── docs/                              # project documents (intent, spec, plan, BRAND, ...)
 │   └── mockups/                       # HTML mockups and screenshots
 └── src/
@@ -67,7 +69,7 @@ funfinder-aisdlc/
 ## Milestones
 | # | Milestone | Covers | Done When |
 |---|-----------|--------|-----------|
-| M1 | Walking skeleton and anonymous discovery (seeded data) | FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, NFR-3, NFR-12 | Anonymous user sets location (geolocation or typed place), radius and time window, and sees a filtered, sorted list and map from seeded data. Both tiers build, lint and pass tests. |
+| M1 | Walking skeleton and anonymous discovery (seeded data) | FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, NFR-3, NFR-12 | Anonymous user starts in the default city (Washington, DC) and can change location (geolocation or typed place), radius and time window, and sees a filtered, sorted list and map from seeded data. Both tiers build, lint and pass tests. |
 | M2 | Real data ingestion | FR-18, FR-19, FR-20, FR-29, NFR-8, NFR-10 | Scheduled ingestion from Ticketmaster and OSM/Overpass fills US data. Items are de-duplicated, attributed and expired correctly. A source failure does not affect serving. Run status is visible. |
 | M3 | Accounts, interests, saves, ratings | FR-9, FR-10, FR-11, FR-12, FR-13, FR-28 | A user can register, sign in, set interests, save items and rate them. Roles exist and are enforced. |
 | M4 | Personalization and learning | FR-14, FR-15, FR-16, FR-17, NFR-11 | Signed-in results are ranked using interests, ratings and signals. Affinity updates from signals. The evaluation harness shows the metric in the spec's Success Metrics. |
@@ -91,6 +93,11 @@ Small, independently verifiable tasks. Each is done only when build, lint and te
 - [x] **T10** — Item detail page with source attribution and outbound link. _(FR-6)_
 - [x] **T11** — Map view (Leaflet, OSM tiles with attribution) and list/map toggle. _(FR-7)_
 - [x] **T12** — Responsive layout checks from 360 px up (also at 390, 820 and 1440 px, with no horizontal page scroll); baseline accessibility pass (keyboard, labels, focus rings, 44 px tap targets, contrast). Apply the contrast fixes listed in [BRAND.md](BRAND.md) (darker blue for white-on-blue and blue-on-pale-blue). _(NFR-3, NFR-4)_
+
+### M1 follow-ups (owner-requested changes, 2026-12-21)
+- [x] **T45** — Initial test dataset and loader: `data/seeding/dc-seed-data.csv` (244 events and sights within 50 miles of Washington, DC, all `Item` fields) and the `seed-events` project skill (`.claude/skills/seed-events/`), which loads the CSV in one serializable transaction only when `Items` is empty and never updates or deletes existing rows. Tested against an empty scratch database and the non-empty dev database. _(FR-4, FR-8)_
+- [x] **T46** — Miles instead of kilometers end to end: API `radiusMiles` (1-100, default 25) and `distanceMiles`, search and ranker in miles, UI labels in `mi`. Unit, integration (default radius, miles in results) and e2e tests updated. _(FR-2, FR-4)_
+- [x] **T47** — Default starting city Washington, DC: first-time visitors, and saved settings with no place, start there instead of seeing a location prompt; the location control stays in the header. Unit and e2e tests updated. _(FR-1, FR-8)_
 
 ### M2 — Real data ingestion
 - [ ] **T13** — `IItemSource` interface, normalized item model, shared upsert, expiry of past events, and `IngestionRun` recording. _(FR-18, NFR-10)_
@@ -188,3 +195,6 @@ Carried from [spec.md](spec.md) Open Questions and from planning. None blocks M1
 - 2026-12-18 — Repository layout documented in Project Structure: an API project, one `src/FunFinder.Api.Tests` project (integration and unit folders) and a `src/FunFinder.Web/` SPA — one backend test project keeps the MVP simple while separating HTTP-level tests from pure logic tests; split later if it grows.
 - 2026-12-18 — Single backend project with folder boundaries (no separate Core/Infrastructure projects yet) — less ceremony for an MVP; the pure `Ranking/` folder can be extracted later.
 - 2026-12-18 — Spec decisions (US launch, Identity, Leaflet + Nominatim, `geography` type, 8 categories, trust after 3 approvals) are in the Resolved Decisions table in [spec.md](spec.md).
+- 2026-12-21 — Distances and the radius are in miles (default 25) end to end, API included — US launch audience; a single unit avoids conversions in the UI. Old saved `radiusKm` settings are ignored rather than migrated.
+- 2026-12-21 — Default starting city is Washington, DC, replacing the "ask for location first" screen — a new visitor sees results immediately (intent: useful within seconds); the location can still be changed from the header.
+- 2026-12-21 — Initial test data lives in `data/seeding/dc-seed-data.csv` and is loaded by the `seed-events` skill only into an empty database, in one transaction — protects existing data; the Development startup sample data (Chicago, New York, Austin) is unchanged and, if present, makes the skill skip.

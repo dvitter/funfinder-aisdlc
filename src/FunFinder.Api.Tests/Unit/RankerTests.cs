@@ -10,14 +10,14 @@ public class RankerTests
 
     private static double Score(RankCandidate c, double radius = 10) => Ranker.Score(c, From, To, radius, W);
 
-    private static RankCandidate Ev(double km = 1, double pop = 0.5, double startH = 1) =>
-        new(true, From.AddHours(startH), km, pop, false);
+    private static RankCandidate Ev(double miles = 1, double pop = 0.5, double startH = 1) =>
+        new(true, From.AddHours(startH), miles, pop, false);
 
     [Fact]
     public void Same_input_gives_same_score() => Assert.Equal(Score(Ev()), Score(Ev()));
 
     [Fact]
-    public void Closer_scores_higher() => Assert.True(Score(Ev(km: 1)) > Score(Ev(km: 8)));
+    public void Closer_scores_higher() => Assert.True(Score(Ev(miles: 1)) > Score(Ev(miles: 8)));
 
     [Fact]
     public void More_popular_scores_higher() => Assert.True(Score(Ev(pop: 0.9)) > Score(Ev(pop: 0.1)));
@@ -27,16 +27,16 @@ public class RankerTests
 
     [Fact]
     public void Item_at_the_radius_edge_has_zero_proximity() =>
-        Assert.Equal(W.Time * Ranker.TimeFit(Ev(km: 10), From, To) + W.Popularity * 0.5, Score(Ev(km: 10)), 10);
+        Assert.Equal(W.Time * Ranker.TimeFit(Ev(miles: 10), From, To) + W.Popularity * 0.5, Score(Ev(miles: 10)), 10);
 
     [Fact]
-    public void Beyond_radius_does_not_go_negative() => Assert.Equal(Score(Ev(km: 10)), Score(Ev(km: 50)), 10);
+    public void Beyond_radius_does_not_go_negative() => Assert.Equal(Score(Ev(miles: 10)), Score(Ev(miles: 50)), 10);
 
     [Fact]
     public void Score_stays_between_zero_and_one()
     {
-        Assert.InRange(Score(Ev(km: 0, pop: 1, startH: 0)), 0, 1);
-        Assert.InRange(Score(Ev(km: 99, pop: 0, startH: 99)), 0, 1);
+        Assert.InRange(Score(Ev(miles: 0, pop: 1, startH: 0)), 0, 1);
+        Assert.InRange(Score(Ev(miles: 99, pop: 0, startH: 99)), 0, 1);
     }
 
     [Fact]

@@ -35,7 +35,7 @@ export default function ItemCard({ item }: { item: ItemSummary }) {
           )}
         </div>
         <div className="m">
-          <span className="dist">{formatDistance(item.distanceKm)}</span> away
+          <span className="dist">{formatDistance(item.distanceMiles)}</span> away
         </div>
         <div className="row">
           {item.sourceUrl && (

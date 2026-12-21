@@ -9,7 +9,7 @@ async function chicagoFor4Days(page: Page, extra: Record<string, unknown> = {}) 
   const local = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
   const settings = {
     place: { lat: 41.8781, lng: -87.6298, label: 'Chicago, Illinois' },
-    radiusKm: 25,
+    radiusMiles: 25,
     preset: 'custom',
     custom: { from: local(from), to: local(to) },
     categories: [],
@@ -21,18 +21,21 @@ async function chicagoFor4Days(page: Page, extra: Record<string, unknown> = {}) 
   }, [KEY, JSON.stringify(settings)]);
 }
 
-test('a first-time visitor is asked for a location and can find results by typing a place', async ({ page }) => {
+test('a first-time visitor starts in Washington, DC and can switch place by typing one', async ({ page }) => {
   // Never call the public geocoder from tests.
   await page.route('**/api/geocode*', (route) =>
     route.fulfill({ json: [{ label: 'Chicago, Illinois, United States', lat: 41.8781, lng: -87.6298 }] }),
   );
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Where are you?' }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /Showing events near/ })).toContainText('Washington, District of Columbia');
+  await expect(page.getByText(/results for/)).toBeVisible();
 
+  await page.getByRole('button', { name: /Showing events near/ }).click();
   await page.getByLabel('City or postcode').fill('Chicago');
   await page.getByRole('button', { name: 'Find' }).click();
   await page.getByRole('button', { name: 'Chicago, Illinois, United States' }).click();
 
+  await expect(page.getByRole('button', { name: /Showing events near/ })).toContainText('Chicago, Illinois');
   await expect(page.getByText(/results for/)).toBeVisible();
 });
 
@@ -42,7 +45,7 @@ test('shows events and sights near the chosen place, with distance and source li
   await expect(page.getByRole('link', { name: 'Cloud Gate (The Bean)' }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Jazz Night at the Green Mill' }).first()).toBeVisible();
   await expect(page.getByText('Always open').first()).toBeVisible();
-  await expect(page.getByText(/ km/).first()).toBeVisible();
+  await expect(page.getByText(/\d mi\b/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /via Sample data/ }).first()).toHaveAttribute('href', /^https?:/);
   // Items in other cities are outside the radius.
   await expect(page.getByText('Central Park')).toHaveCount(0);
@@ -52,7 +55,7 @@ test('shows events and sights near the chosen place, with distance and source li
 test('a smaller radius removes far-away items', async ({ page }) => {
   await chicagoFor4Days(page);
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Family Science Saturday' }).first()).toBeVisible(); // ~12 km away
+  await expect(page.getByRole('link', { name: 'Family Science Saturday' }).first()).toBeVisible(); // ~7.5 miles away
   await page.getByLabel('Distance').fill('5');
   await expect(page.getByRole('link', { name: 'Family Science Saturday' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Cloud Gate (The Bean)' }).first()).toBeVisible();

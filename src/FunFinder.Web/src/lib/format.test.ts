@@ -3,8 +3,8 @@ import { formatDistance, formatSightAvailability } from './format';
 
 describe('format', () => {
   it('formats distances', () => {
-    expect(formatDistance(1.234)).toBe('1.2 km');
-    expect(formatDistance(12.6)).toBe('13 km');
+    expect(formatDistance(1.234)).toBe('1.2 mi');
+    expect(formatDistance(12.6)).toBe('13 mi');
   });
 
   it('describes sight availability', () => {

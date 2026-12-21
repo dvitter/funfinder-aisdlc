@@ -8,7 +8,7 @@ namespace FunFinder.Api.Search;
 public sealed record SearchQuery(
     double Lat,
     double Lng,
-    double RadiusKm,
+    double RadiusMiles,
     DateTimeOffset From,
     DateTimeOffset To,
     IReadOnlyCollection<int> CategoryIds,
@@ -29,7 +29,7 @@ public sealed record ItemSummary(
     DateTimeOffset? EndsAt,
     string? OpeningHours,
     string? OpenStatus,
-    double DistanceKm,
+    double DistanceMiles,
     double Score,
     string? SourceName,
     string? SourceAttribution,
@@ -43,12 +43,14 @@ public class ItemSearch(FunFinderDbContext db, RankingWeights weights)
     /// <summary>Upper bound on candidates pulled from SQL before ranking and paging.</summary>
     public const int MaxCandidates = 2000;
 
+    public const double MetersPerMile = 1609.344;
+
     public async Task<SearchResult> SearchAsync(SearchQuery q, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(q);
 
         var origin = SeedData.Point(q.Lat, q.Lng);
-        var radiusMeters = q.RadiusKm * 1000;
+        var radiusMeters = q.RadiusMiles * MetersPerMile;
         var from = q.From;
         var to = q.To;
 
@@ -99,19 +101,19 @@ public class ItemSearch(FunFinderDbContext db, RankingWeights weights)
                 openStatus = status == OpenStatus.Open ? "open" : "unknown";
             }
 
-            var km = r.DistanceMeters / 1000;
+            var miles = r.DistanceMeters / MetersPerMile;
             var score = Ranker.Score(
-                new RankCandidate(i.Type == ItemType.Event, i.StartsAt, km, i.Popularity, openStatus == "unknown"),
-                from, to, q.RadiusKm, weights);
+                new RankCandidate(i.Type == ItemType.Event, i.StartsAt, miles, i.Popularity, openStatus == "unknown"),
+                from, to, q.RadiusMiles, weights);
 
             ranked.Add(new ItemSummary(
                 i.Id, i.Type.ToString(), i.Title, i.CategoryId, r.CategoryName, i.Location.Y, i.Location.X,
                 i.VenueName, i.Address, i.StartsAt, i.EndsAt, i.OpeningHours, openStatus,
-                Math.Round(km, 2), Math.Round(score, 4), r.SourceName, r.Attribution, i.SourceUrl));
+                Math.Round(miles, 2), Math.Round(score, 4), r.SourceName, r.Attribution, i.SourceUrl));
         }
 
         var page = ranked
-            .OrderByDescending(s => s.Score).ThenBy(s => s.DistanceKm).ThenBy(s => s.Id)
+            .OrderByDescending(s => s.Score).ThenBy(s => s.DistanceMiles).ThenBy(s => s.Id)
             .Skip((q.Page - 1) * q.PageSize).Take(q.PageSize)
             .ToList();
 

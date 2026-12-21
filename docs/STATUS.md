@@ -2,8 +2,8 @@
 
 > Living snapshot of progress. Update at the end of every work session.
 
-**Last updated:** 2026-12-18
-**Current milestone:** M1 complete (T1â€“T12 implemented, all tests pass); awaiting owner review
+**Last updated:** 2026-12-21
+**Current milestone:** M1 complete (T1â€“T12 implemented, plus owner-requested follow-ups T45â€“T47; all tests pass); awaiting owner review
 
 ## Done
 - Created initial `docs/intent.md` (human-authored).
@@ -28,8 +28,8 @@
 - **T6** Pure `Ranker` (time fit, proximity, popularity) with configurable `RankingWeights` (`Ranking` config section).
 - **T7, T9-T12** Frontend shell (React Router, TanStack Query, single API client, BRAND tokens, header/sub-nav/footer; plain CSS, no component library), Discover page (time presets and custom range, radius, categories, paging, settings in localStorage), item detail, Leaflet map with List/Map toggle, responsive layout, contrast fixes (`--blue-d` fill, `--blue-t` text), 44 px tap targets. Checked in a real browser at 360, 390, 820 and 1440 px: no horizontal scroll, no console errors.
 - **T8** `GET /api/geocode` (Nominatim proxy: cached 1 day, 1 call/s, query never logged) and `LocationControl` (geolocation, typed place, denial message).
-- **Testing:** `npm test` (in `src/FunFinder.Web`) runs web unit (23 Vitest), backend (56 xUnit against SQL Server `FunFinder_Test`) and 12 Playwright end-to-end tests (`src/e2e`, own API and Vite on ports 5131/5273, database `FunFinder_E2E`). It runs all three and exits non-zero if any fails. Last run: all pass. Playwright Test recorded in `TECH_STACK.md`; commands and setup in `AGENTS.md`.
-- **Project skills** in `.claude/skills/`: `run-funfinder`, `stop-funfinder`, `run-tests`.
+- **Testing:** `npm test` (in `src/FunFinder.Web`) runs web unit (24 Vitest), backend (57 xUnit against SQL Server `FunFinder_Test`) and 12 Playwright end-to-end tests (`src/e2e`, own API and Vite on ports 5131/5273, database `FunFinder_E2E`). It runs all three and exits non-zero if any fails. Last run: all pass. Playwright Test recorded in `TECH_STACK.md`; commands and setup in `AGENTS.md`.
+- **Project skills** in `.claude/skills/`: `run-funfinder`, `stop-funfinder`, `run-tests`, `seed-events`.
 - First-time setup done on this machine (`npm install` in `src/FunFinder.Web` and `src/e2e`, Playwright Chromium installed).
 
 ## In Progress
@@ -42,10 +42,21 @@
 ## Blockers
 - None.
 
+## Owner-requested changes after M1 (2026-12-21)
+- **T45 Seed data and `seed-events` skill.** `data/seeding/dc-seed-data.csv`: 244 items (97 sights, 147 events running Dec 2026 to Mar 2027) within 50 miles of Washington, DC, with every `Item` field (type, title, description, category, lat/lng, address, venue, UTC start/end, opening hours, time zone, popularity, source, status). Venues are real; event listings are invented test data and `SourceUrl` is a placeholder (`example.com`). The skill (`.claude/skills/seed-events/`, `seed.ps1`) inserts the CSV only if `Items` is empty, in one serializable transaction with a table lock; it never updates or deletes rows, and reuses categories and the source by name. Verified on an empty scratch database (244 inserted, rerun skipped) and on the dev database (skipped, 16 items untouched).
+- **T46 Miles.** `GET /api/items` takes `radiusMiles` (1-100, default 25) and returns `distanceMiles`; search and ranker use miles; the UI shows `mi`. Old saved `radiusKm` settings in localStorage are ignored (falls back to 25). New tests: default radius and miles in results.
+- **T47 Default city.** First-time visitors start in Washington, DC (38.9072, -77.0369) with no location prompt; saved settings with no place also fall back to it. The location form is behind the header button. Unit and e2e tests updated.
+- `intent.md` was edited with the owner's explicit approval (radius in miles; launch region resolved to the US starting at Washington, DC). `spec.md` (FR-1, FR-2, Resolved Decisions) and `plan.md` (T45-T47, Project Structure, Decisions Log) updated to match.
+
 ## Review fixes (2026-12-18)
 - `/api/geocode`: cache bounded (`SizeLimit` 5000), per-IP rate limit (30/min, built-in ASP.NET Core rate limiter, no new dependency), max 10 queued upstream waits (then 429), 1 s spacing applies after failures too, upstream timeout returns 502.
 - `System.Net.Http.HttpClient` logging set to Warning so typed places are not logged (FR-27); test added. The rate limiter keys on the connection IP: behind a proxy, configure forwarded headers (T44).
 - `GET /api/items` returns `truncated` when more than 2000 candidates matched (`total` is then a lower bound; the UI shows "N+"). Real fix is T20.
+
+## Review policy update (2026-12-18)
+- `docs/REVIEW.md` expanded: a "How to review" section and "What to look for" checklists (bugs and error handling; API and data security; redundant and unused code; poor coding practices), plus a rule of thumb for Important findings versus nits.
+- Re-ran the review on the REVIEW.md and `what-i-did.md` edits: build, lint and `npm test` all pass, no Important findings; the two nits (rule-of-thumb heading, trailing newline) are fixed.
+- Added a global `/run-pr` skill (`~/.claude/skills/run-pr`, outside this repo): reviews the current branch using `REVIEW.md` if present, otherwise a default checklist. Reports only.
 
 ## Known Issues
 Found during M1; none block M2.
@@ -53,7 +64,7 @@ Found during M1; none block M2.
 2. Development logging prints every EF SQL command at Information level. Raise `Microsoft.EntityFrameworkCore.Database.Command` to Warning.
 3. E2E runs Chromium only (NFR-3 also lists Safari, Firefox, Edge). The typed-place lookup is mocked in E2E, so the real Nominatim path is untested.
 4. No CI yet (T44), so `npm test` only runs locally.
-5. E2E depends on the Development sample data the API seeds.
+5. E2E depends on the Development sample data the API seeds (Chicago, New York, Austin), so the e2e place is Chicago while the app's default city is Washington, DC. The dev database also keeps that sample data, so `seed-events` skips it; load the DC data into a fresh database. Event dates in the CSV are fixed (Dec 2026 to Mar 2027) and need regenerating once past.
 6. Not yet done (T12/T42): automated accessibility audit (axe) and a screen reader pass. Map tiles showed grey in a headless screenshot (pins and attribution rendered); confirm in a normal browser.
 7. Placeholders and gaps by design: emoji icons; no header search box or Saved/Submit/Account links (M3/M5); no card save, thumbs or "why recommended" (M3/M4).
 
@@ -72,8 +83,8 @@ Still unresolved (full list with timing in `plan.md` â†’ Open Items):
 <!-- Context a fresh agent needs to pick up where this left off. -->
 - `intent.md` is human-owned: do not edit without explicit approval.
 - `spec.md` and `plan.md` are drafts awaiting owner approval. Assumptions made to fill gaps: "open" means events by start/end time and sights by opening hours, both overlapping the user's free window; web scraping is post-MVP (FR-24, Could); Eventbrite deferred unless access is confirmed; geocoding is proxied and cached through the API.
-- M1 code and the e2e work are committed locally but not pushed; the review fixes (see `REVIEW.md` log) and doc edits are uncommitted.
-- Run the app with `/run-funfinder` (API on 5031, web on 5173), stop it with `/stop-funfinder`, run all checks with `/run-tests`. SQL Server Express (`MSSQL$SQLEXPRESS`) must be running.
+- M1 code and the e2e work are committed locally but not pushed; the review fixes (see `REVIEW.md` log), the REVIEW.md expansion and doc edits are uncommitted.
+- Run the app with `/run-funfinder` (API on 5031, web on 5173), stop it with `/stop-funfinder`, run all checks with `/run-tests`, load the DC test data into an empty database with `/seed-events`. Distances are in miles and the default city is Washington, DC. SQL Server Express (`MSSQL$SQLEXPRESS`) must be running.
 - UI work: read `docs/BRAND.md` first and use `docs/mockups/mockup-4-professional-cards.html` as the visual reference.
 - Environment: .NET SDK 11 is installed (no SDK 10); it builds `net10.0` and the 10.0 runtime is present. The Vite template defaulted to oxlint and TypeScript 7; both were replaced (ESLint, TypeScript 5.x) to match `TECH_STACK.md`.
 - Use PowerShell for the npm steps: vitest failed to find its runner under Git Bash.

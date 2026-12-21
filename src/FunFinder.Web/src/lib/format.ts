@@ -3,8 +3,8 @@ import type { ItemSummary } from '../api/client';
 const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
 const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
 
-export function formatDistance(km: number): string {
-  return km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`;
+export function formatDistance(miles: number): string {
+  return miles < 10 ? `${miles.toFixed(1)} mi` : `${Math.round(miles)} mi`;
 }
 
 export function formatEventTime(startsAt: string | null, endsAt: string | null): string {

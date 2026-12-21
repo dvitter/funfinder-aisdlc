@@ -40,6 +40,8 @@ public static class TestData
             Event("E in progress", 0.01, -1, 1),
             Event("E inside radius", 0.085, 1, 2),
             Event("E outside radius", 0.095, 1, 2),
+            Event("E at 20 miles", 0.29, 1, 2),
+            Event("E at 30 miles", 0.435, 1, 2),
             Event("E food", 0.01, 1, 2, food),
             Event("E hidden", 0.01, 1, 2, status: ItemStatus.Hidden),
             Event("E pending", 0.01, 1, 2, status: ItemStatus.Pending),

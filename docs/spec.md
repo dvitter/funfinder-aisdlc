@@ -13,8 +13,8 @@ Priority: **Must** = required for MVP, **Should** = target for MVP but can slip,
 ### Discovery (anonymous and authenticated)
 | ID | Requirement | Priority | Acceptance Criteria |
 |----|-------------|----------|---------------------|
-| FR-1 | The user can set their location by browser geolocation or by typing a city/postcode. | Must | Granting geolocation centers results on the device location. Denying it, or typing a place, centers results on the geocoded place. The app never blocks browsing on a denied permission. |
-| FR-2 | The user can set a search radius around their location. | Must | Radius is adjustable (e.g. 1–100 km, default 10 km). Every returned item lies within the radius. The choice persists across visits (local storage for anonymous users, profile for signed-in users). |
+| FR-1 | The user can set their location by browser geolocation or by typing a city/postcode. | Must | Granting geolocation centers results on the device location. Denying it, or typing a place, centers results on the geocoded place. The app never blocks browsing on a denied permission. A first-time visitor is not asked for a location: results start centered on the default city, Washington, DC, and the visitor can change it at any time. |
+| FR-2 | The user can set a search radius around their location. | Must | Radius is adjustable (e.g. 1–100 miles, default 25 miles); all distances are shown in miles. Every returned item lies within the radius. The choice persists across visits (local storage for anonymous users, profile for signed-in users). |
 | FR-3 | The user can choose when they are free: a preset (Now, Today, Tonight, This weekend) or a custom date/time range. | Must | Results include only events that overlap the window and sights whose opening hours overlap it (or that are always open). Events outside the window are excluded. |
 | FR-4 | The app lists matching events and sights, sorted by relevance, with distance and time information. | Must | Each item shows title, category, start/end or "open until", distance, and a source link. List supports paging or infinite scroll. | The search response includes `truncated` (true when more than 2000 nearby candidates matched, so the total is a lower bound and the UI shows "N+").
 | FR-5 | The user can filter by category. | Must | Selecting one or more categories restricts results to those categories. |
@@ -88,7 +88,7 @@ Traced to the Success Criteria in [intent.md](intent.md).
 ## User Flows / Interfaces
 
 ### Flows
-1. **First visit (anonymous).** Land → app asks for location (or user types a place) → default radius and "Today/Tonight" window → list of nearby items with map toggle → open detail → follow source link.
+1. **First visit (anonymous).** Land → app starts in the default city, Washington, DC (user can switch by geolocation or by typing a place) → default radius and "Today/Tonight" window → list of nearby items with map toggle → open detail → follow source link.
 2. **Adjust search.** Change radius, time window or categories → list updates in place.
 3. **Sign up and personalize.** Register → pick interest categories and optional free-text → results are re-ranked, and a "for you" ordering is shown.
 4. **Give feedback.** Thumbs up/down or save on any item. Clicks and views are recorded silently. Ranking improves on later visits.
@@ -118,7 +118,7 @@ Base path `/api`. JSON, camelCase. Errors as `ProblemDetails`. Final shapes are 
 
 | Method & route | Purpose | Auth |
 |----------------|---------|------|
-| `GET /api/items?lat&lng&radiusKm&from&to&categories&page` | Search events and sights; ranked; personalized when authenticated | Optional |
+| `GET /api/items?lat&lng&radiusMiles&from&to&categories&page` | Search events and sights; ranked; personalized when authenticated | Optional |
 | `GET /api/items/{id}` | Item detail | Optional |
 | `GET /api/categories` | Category list | None |
 | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout` | Account and session (exact mechanism per auth library choice) | None / User |
@@ -183,4 +183,7 @@ Spatial and time queries need indexes on location and on startsAt/endsAt.
 | 2026-12-18 | Radius queries: SQL Server `geography` type with spatial index via EF Core NetTopologySuite. |
 | 2026-12-18 | Initial categories: the eight listed in the Data Model. |
 | 2026-12-18 | Social features and itinerary/routing: neither in the MVP; revisit later. |
+| 2026-12-21 | Units: US customary. The radius and all distances are in miles (API `radiusMiles` 1-100, default 25; results carry `distanceMiles`). |
+| 2026-12-21 | Default starting city: Washington, DC (38.9072, -77.0369). First-time visitors start there with no location prompt; saved settings with no place fall back to it. |
+| 2026-12-21 | Initial test dataset: `data/seeding/dc-seed-data.csv`, 244 items (97 sights, 147 events, Dec 2026 to Mar 2027) within 50 miles of Washington, DC. Loaded only into an empty database by the `seed-events` project skill; existing data is never overwritten. Venues are real, event listings are invented test data. |
 | 2026-12-18 | Visual style: professional card-grid look inspired by Facebook and Amazon (navy header, blue selected states, orange accent, yellow primary button, pale tints). Reference: mockup 4; details in [BRAND.md](BRAND.md). |

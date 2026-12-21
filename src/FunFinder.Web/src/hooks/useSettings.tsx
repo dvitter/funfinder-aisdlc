@@ -17,7 +17,7 @@ export interface Place {
 
 export interface Settings {
   place: Place | null;
-  radiusKm: number;
+  radiusMiles: number;
   preset: Preset;
   custom: CustomRange;
   categories: number[];
@@ -25,9 +25,16 @@ export interface Settings {
 
 const KEY = 'funfinder.settings.v1';
 
+/** Where a first-time visitor starts until they set their own location. */
+export const DEFAULT_PLACE: Place = {
+  lat: 38.9072,
+  lng: -77.0369,
+  label: 'Washington, District of Columbia',
+};
+
 export const DEFAULT_SETTINGS: Settings = {
-  place: null,
-  radiusKm: 10,
+  place: DEFAULT_PLACE,
+  radiusMiles: 25,
   preset: 'today',
   custom: { from: '', to: '' },
   categories: [],
@@ -36,7 +43,11 @@ export const DEFAULT_SETTINGS: Settings = {
 function load(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<Settings>;
+      // Older saved settings may have no place; start in the default city rather than asking.
+      return { ...DEFAULT_SETTINGS, ...saved, place: saved.place ?? DEFAULT_PLACE };
+    }
   } catch {
     // Corrupt or unavailable storage: fall back to defaults.
   }

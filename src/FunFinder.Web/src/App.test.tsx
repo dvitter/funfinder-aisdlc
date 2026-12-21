@@ -33,7 +33,7 @@ const event: api.ItemSummary = {
   endsAt: '2026-06-10T22:00:00Z',
   openingHours: null,
   openStatus: null,
-  distanceKm: 1.24,
+  distanceMiles: 1.24,
   score: 0.7,
   sourceName: 'Ticketmaster',
   sourceAttribution: 'x',
@@ -49,12 +49,12 @@ const sight: api.ItemSummary = {
   venueName: null,
   openStatus: 'open',
   sourceName: 'OSM',
-  distanceKm: 3.6,
+  distanceMiles: 3.6,
 };
 
 const SAVED = JSON.stringify({
   place: { lat: 41.88, lng: -87.63, label: 'Chicago, Illinois' },
-  radiusKm: 10,
+  radiusMiles: 25,
   preset: 'today',
   custom: { from: '', to: '' },
   categories: [],
@@ -74,10 +74,27 @@ beforeEach(() => {
 afterEach(() => vi.clearAllMocks());
 
 describe('Discover page', () => {
-  it('asks for a location first and does not search without one', async () => {
+  it('starts in Washington, DC for a first-time visitor and searches there', async () => {
     renderApp(<App />);
-    expect(await screen.findByRole('heading', { name: 'Where are you?' })).toBeInTheDocument();
-    expect(api.searchItems).not.toHaveBeenCalled();
+    expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
+    expect(screen.getByText(/Washington, District of Columbia/)).toBeInTheDocument();
+    expect(api.searchItems).toHaveBeenCalledWith(
+      expect.objectContaining({ lat: 38.9072, lng: -77.0369, radiusMiles: 25 }),
+      expect.anything(),
+    );
+  });
+
+  it('falls back to Washington, DC when saved settings have no place', async () => {
+    localStorage.setItem(
+      'funfinder.settings.v1',
+      JSON.stringify({ place: null, radiusMiles: 10, preset: 'today', custom: { from: '', to: '' }, categories: [] }),
+    );
+    renderApp(<App />);
+    expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
+    expect(api.searchItems).toHaveBeenCalledWith(
+      expect.objectContaining({ lat: 38.9072, lng: -77.0369, radiusMiles: 10 }),
+      expect.anything(),
+    );
   });
 
   it('looks up a typed place and then shows results', async () => {
@@ -85,6 +102,7 @@ describe('Discover page', () => {
       { label: 'Chicago, Illinois, United States', lat: 41.88, lng: -87.63 },
     ]);
     renderApp(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: /Showing events near/ }));
     await userEvent.type(await screen.findByLabelText('City or postcode'), 'chicago');
     await userEvent.click(screen.getByRole('button', { name: 'Find' }));
     await userEvent.click(
@@ -92,7 +110,7 @@ describe('Discover page', () => {
     );
     expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
     expect(api.searchItems).toHaveBeenCalledWith(
-      expect.objectContaining({ lat: 41.88, lng: -87.63, radiusKm: 10, categories: [], page: 1 }),
+      expect.objectContaining({ lat: 41.88, lng: -87.63, radiusMiles: 25, categories: [], page: 1 }),
       expect.anything(),
     );
   });
@@ -100,6 +118,7 @@ describe('Discover page', () => {
   it('shows a friendly message when a place is not found', async () => {
     vi.mocked(api.geocode).mockResolvedValue([]);
     renderApp(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: /Showing events near/ }));
     await userEvent.type(await screen.findByLabelText('City or postcode'), 'zzzz');
     await userEvent.click(screen.getByRole('button', { name: 'Find' }));
     expect(await screen.findByText(/No places found/)).toBeInTheDocument();
@@ -111,6 +130,7 @@ describe('Discover page', () => {
       value: { getCurrentPosition: (_ok: unknown, fail: () => void) => fail() },
     });
     renderApp(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: /Showing events near/ }));
     await userEvent.click(await screen.findByRole('button', { name: /Use my current location/ }));
     expect(await screen.findByText(/Location access was denied/)).toBeInTheDocument();
   });
@@ -120,7 +140,7 @@ describe('Discover page', () => {
     renderApp(<App />);
     expect(await screen.findByText('Jazz Night')).toBeInTheDocument();
     expect(screen.getByText(/Green Mill/)).toBeInTheDocument();
-    expect(screen.getByText('1.2 km')).toBeInTheDocument();
+    expect(screen.getByText('1.2 mi')).toBeInTheDocument();
     expect(screen.getByText('Always open')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'via Ticketmaster ↗' })).toHaveAttribute(
       'href',
