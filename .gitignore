@@ -27,3 +27,6 @@ web/dist/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Playwright MCP screenshots and logs
+.playwright-mcp/

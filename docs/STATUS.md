@@ -72,7 +72,7 @@ Found during M1; none block M2.
 1. `UseHttpsRedirection` logs "Failed to determine the https port" when the API runs on the http profile. Only redirect when an HTTPS port is configured.
 2. Development logging prints every EF SQL command at Information level. Raise `Microsoft.EntityFrameworkCore.Database.Command` to Warning.
 3. E2E runs Chromium only (NFR-3 also lists Safari, Firefox, Edge). The typed-place lookup is mocked in E2E, so the real Nominatim path is untested.
-4. CI is GitHub Actions (`.github/workflows/ci.yml`) and runs `npm run check -- --no-sql`: no backend or end-to-end tests there (no SQL Server), so those run only locally.
+4. CI is GitHub Actions (`.github/workflows/ci.yml`) and runs `npm run check:quick -- --no-sql`: no end-to-end tests, and no backend tests (no SQL Server), so those run only locally.
 5. E2E depends on the Development sample data the API seeds (Chicago, New York, Austin), so the e2e place is Chicago while the app's default city is Washington, DC. The dev database also keeps that sample data, so `seed-events` skips it; load the DC data into a fresh database. Event dates in the CSV are fixed (Dec 2026 to Mar 2027) and need regenerating once past.
 6. Not yet done (T12/T42): automated accessibility audit (axe) and a screen reader pass. Map tiles showed grey in a headless screenshot (pins and attribution rendered); confirm in a normal browser.
 7. Placeholders and gaps by design: emoji icons; no header search box or Saved/Submit/Account links (M3/M5); no card save, thumbs or "why recommended" (M3/M4).
