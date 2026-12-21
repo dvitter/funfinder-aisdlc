@@ -32,6 +32,14 @@
 - **Project skills** in `.claude/skills/`: `run-funfinder`, `stop-funfinder`, `run-tests`, `seed-events`.
 - First-time setup done on this machine (`npm install` in `src/FunFinder.Web` and `src/e2e`, Playwright Chromium installed).
 
+## Dark mode change (branch `darkmode`, 2026-12-21)
+- All five phases of [changes/dark-mode/plan.md](changes/dark-mode/plan.md) are implemented; `npm run check` passes in full, including end-to-end tests. Not committed yet (owner commits).
+- A header toggle sets `data-theme` on `<html>`, saved under `funfinder.theme.v1`, with an inline script in `index.html` that applies it before first paint. `tokens.css` has a light and a dark set; the hard-coded colors in `app.css`, the category tints and the map markers moved to tokens.
+- Light mode was compared pixel for pixel with the old build (Discover list, Discover map with popup, Item detail at 1440 px): identical apart from the new toggle.
+- Tests: `tokens.test.ts` (WCAG AA contrast of both modes, dark set complete), `useTheme.test.tsx`, `ThemeToggle.test.tsx`, toggle-on-every-route tests in `App.test.tsx`, and `src/e2e/tests/dark-mode.spec.ts` (7 tests).
+- Screenshots (Discover list, Discover map with popup, Item detail; light and dark) are in `docs/changes/dark-mode/`. Map tiles are blocked in them, as in the e2e tests, so the map area is plain gray.
+- Notes: contrast is checked on the tokens, not on rendered pages (no axe, by decision). Dialogs and charts do not exist in the app today; the location panel, error messages and map popup follow the mode. `spec.md` already described this behavior and is unchanged. Do not merge to `main` until the owner has reviewed the dark palette in the screenshots.
+
 ## In Progress
 - Owner review of M1 (and of `spec.md` / `plan.md`).
 

@@ -1,5 +1,7 @@
 # Plan: dark mode
 
+**Status: all phases implemented; `npm run check` passes.** Two small differences from the plan as written: the category tint is used only in `ItemCard.tsx` (the detail page has no tint), and a few extra tokens were needed (`--on-nav`, `--on-blue`, `--field-*`, `--focus` and others).
+
 Traces to [intent.md](intent.md) and to FR-12 and NFR-2/3 in [../../spec.md](../../spec.md). No code is written yet.
 
 Approach: the theme is a `data-theme="dark"` attribute on `<html>`. `tokens.css` holds one token set per mode, and every component color reads a token. No new dependencies.
@@ -30,7 +32,7 @@ Paths starting `src/` (except `src/e2e/`) are under `src/FunFinder.Web/`; `src/e
 - `src/test-utils.tsx`: add `ThemeProvider` to `renderApp`.
 
 **Colors set in code, moved to tokens**
-- `src/lib/format.ts`: the six category tints (`TINTS`) are inline hex values. Replace them with a category class name, with the tints as tokens in both modes. `src/components/ItemCard.tsx` and `src/pages/ItemDetailPage.tsx` use the class.
+- `src/lib/format.ts`: the six category tints (`TINTS`) are inline hex values. Replace them with a category class name, with the tints as tokens in both modes. `src/components/ItemCard.tsx` uses the class.
 - `src/components/ResultsMap.tsx`: the marker colors are hex values passed as options. Give the markers class names and style them from tokens. The tile layer is untouched.
 
 **Tests**
@@ -115,5 +117,6 @@ Not changed: the backend, the API, `TECH_STACK.md` (nothing new is added), `inte
 **Checks and evidence**
 - `npm run check` passes in full (success criterion 1).
 - The new e2e test passes (success criterion 2).
+- A zoom button at its limit keeps Leaflet's disabled look in both modes (two e2e tests; found in review).
 - Screenshots saved in `docs/changes/dark-mode/` (success criterion 3), taken at 1440 px against the E2E database: `discover-list-light.png`, `discover-list-dark.png`, `discover-map-light.png`, `discover-map-dark.png`, `item-detail-light.png`, `item-detail-dark.png`. They are taken with a one-off Playwright run. This is not part of `npm test`, so the suite doesn't write files into docs.
 - Phase 1's before/after screenshots show light mode is unchanged.

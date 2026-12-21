@@ -11,8 +11,21 @@ vi.mock('react-leaflet', () => ({
     <div data-testid="map">{children}</div>
   ),
   TileLayer: () => null,
-  CircleMarker: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="marker">{children}</div>
+  CircleMarker: ({
+    children,
+    pathOptions,
+  }: {
+    children: React.ReactNode;
+    pathOptions?: { className?: string; color?: string; fillColor?: string };
+  }) => (
+    <div
+      data-testid="marker"
+      className={pathOptions?.className}
+      data-color={pathOptions?.color ?? ''}
+      data-fill={pathOptions?.fillColor ?? ''}
+    >
+      {children}
+    </div>
   ),
   Popup: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   useMap: () => ({ fitBounds }),
@@ -37,6 +50,22 @@ describe('ResultsMap', () => {
       'href',
       '/items/2',
     );
+  });
+
+  it('styles markers with token-backed classes, not colors set in code', () => {
+    render(
+      <MemoryRouter>
+        <ResultsMap place={place} items={items} />
+      </MemoryRouter>,
+    );
+    const markers = screen.getAllByTestId('marker');
+    expect(markers[0]).toHaveClass('marker-me');
+    expect(markers[1]).toHaveClass('marker-item');
+    expect(markers[2]).toHaveClass('marker-item');
+    for (const m of markers) {
+      expect(m).toHaveAttribute('data-color', '');
+      expect(m).toHaveAttribute('data-fill', '');
+    }
   });
 
   it('fits the map to the place and the items', () => {

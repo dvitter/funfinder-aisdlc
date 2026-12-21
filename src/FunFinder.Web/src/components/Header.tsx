@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useSettings } from '../hooks/useSettings';
 import LocationControl from './LocationControl';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const { settings } = useSettings();
@@ -27,6 +28,7 @@ export default function Header() {
             <span aria-hidden="true">📍</span> {short}
           </b>
         </button>
+        <ThemeToggle />
         {open && (
           <div id="loc-panel" className="card loc-panel">
             <LocationControl onDone={() => setOpen(false)} />

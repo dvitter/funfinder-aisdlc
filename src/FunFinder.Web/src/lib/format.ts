@@ -26,7 +26,6 @@ export function formatSightAvailability(
   return item.openingHours ? { text: 'Open', open: true } : { text: 'Always open', open: true };
 }
 
-const TINTS = ['#e7eefc', '#e6f4ea', '#fff3e0', '#e3f2fd', '#fce4ec', '#e0f2f1'];
 const ICONS: Record<string, string> = {
   'Music & concerts': '🎷',
   'Sports & outdoors': '🌿',
@@ -38,8 +37,11 @@ const ICONS: Record<string, string> = {
   'Film & comedy': '🎤',
 };
 
-export function categoryTint(categoryId: number): string {
-  return TINTS[categoryId % TINTS.length];
+/** One of six pale tint classes (`tint-0`..`tint-5`); the colors are tokens, so they follow the mode. */
+const TINT_COUNT = 6;
+
+export function categoryTintClass(categoryId: number): string {
+  return `tint-${categoryId % TINT_COUNT}`;
 }
 
 export function categoryIcon(name: string): string {
