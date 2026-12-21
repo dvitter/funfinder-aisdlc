@@ -4,7 +4,7 @@ Instructions for AI coding agents working in this repository.
 
 ## Project Documents
 Read these before starting work, in this order:
-1. [docs/spec.md](docs/spec.md) — what the product does today (the source of truth for current behavior)
+1. [docs/spec.md](docs/spec.md) — summary and index of what the product does today (the source of truth for current behavior). Read it first, then only the area files in [docs/specs/](docs/specs/) that the current change touches (currently `discovery.md`, `content.md`, `dark-mode.md` and `platform.md`); the index in `spec.md` says what each covers.
 2. [docs/changes/<branch name>/intent.md](docs/changes/) — why the current change exists (human-owned)
 3. [docs/changes/<branch name>/plan.md](docs/changes/) — how and in what order the current change is built
 4. [docs/TECH_STACK.md](docs/TECH_STACK.md) — approved tools and conventions
@@ -16,20 +16,20 @@ Read these before starting work, in this order:
 ### Changes
 Each change has its own folder, `docs/changes/<branch name>/`, named after the git branch, with that change's `intent.md` and `plan.md`. Read only the current change's folder (the one matching the current branch, or the one `STATUS.md` names). Don't read other changes' folders; they are history. The first change is [docs/changes/mvp/](docs/changes/mvp/).
 
-When a change is done, update `spec.md` so it describes the product as it now stands.
+Keep the files a change affects up to date in the same change: the area files in `docs/specs/` it touches, and `spec.md` itself when the summary, the index or a decision changes (including adding a new area file to the index). When a change is done, they must describe the product as it now stands.
 
 ## Workflow
 1. Read `STATUS.md` to find the current task.
-2. Confirm the task traces to the current change's `intent.md` and a task in its `plan.md`, and that `spec.md` covers the behavior it touches.
+2. Confirm the task traces to the current change's `intent.md` and a task in its `plan.md`, and that `spec.md` and the relevant area files in `docs/specs/` cover the behavior it touches.
 3. Implement in small, verifiable steps; add or update tests.
 4. Run build, lint, and tests (commands below and in `TECH_STACK.md`) before declaring done. `npm test` must pass: every behavior change needs unit tests, and user-visible flows need an end-to-end test in `src/e2e/tests`.
 5. Self-review against `REVIEW.md`.
-6. Update `STATUS.md`, `spec.md` and the change's `plan.md` at the end of the session.
+6. Update `STATUS.md`, `spec.md` and the area files in `docs/specs/` the change affects, and the change's `plan.md` at the end of the session.
 
 ## Rules
 - Do not edit any `intent.md` without explicit human approval.
 - Do not add dependencies or tools not listed in `TECH_STACK.md`; if one is needed, propose it and record it there.
-- If the spec is ambiguous or conflicts with the change's plan, add it to "Open questions" in `spec.md` and ask rather than guess.
+- If the spec is ambiguous or conflicts with the change's plan, add it to "Open questions" in `spec.md` (the index) and ask rather than guess.
 - Keep changes scoped to the current task; note unrelated issues in `STATUS.md` instead of fixing them.
 - Never commit secrets or credentials.
 

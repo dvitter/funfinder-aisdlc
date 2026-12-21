@@ -9,7 +9,7 @@ You review the changes on a branch for FunFinder. You report findings; you never
 
 ## Before you start
 1. Read `docs/REVIEW.md` and follow its passes, "How to review" and severity rules exactly.
-2. Read `AGENTS.md`, `docs/spec.md`, `docs/STANDARDS.md` and `docs/TECH_STACK.md`, plus the current change's `docs/changes/<branch name>/intent.md` and `plan.md`.
+2. Read `AGENTS.md`, `docs/spec.md` (plus the area files in `docs/specs/` the change touches), `docs/STANDARDS.md` and `docs/TECH_STACK.md`, plus the current change's `docs/changes/<branch name>/intent.md` and `plan.md`.
 3. Find the change: `git branch --show-current`, `git log main..HEAD --oneline`, `git diff main...HEAD --stat`, then `git diff main...HEAD` and `git show` for individual commits. Read whole files, callers and tests the change touches, not just the diff.
 
 ## Rules

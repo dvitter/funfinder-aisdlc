@@ -6,6 +6,7 @@
 **Current milestone:** M1 complete (T1â€“T12 implemented, plus owner-requested follow-ups T45â€“T47; all tests pass); approved by the owner
 
 ## Done
+- Split `docs/spec.md` by product area: `spec.md` is now the summary and index (with open questions and decisions), and the detail moved unchanged into `docs/specs/` (`discovery.md`, `content.md`, `dark-mode.md`, `platform.md`). Updated `AGENTS.md`, `docs/REVIEW.md` and the `reviewer` and `ui-check` agents to read and check the area files. No code changed.
 - Created initial `docs/intent.md` (human-authored).
 - Interviewed the project owner to refine and improve `intent.md`.
 - Drafted `docs/spec.md` for the MVP from `intent.md`: functional requirements (FR-1 to FR-29), non-functional requirements (NFR-1 to NFR-12), success metrics, user flows, draft API, ranking approach, data model, and out-of-scope list.

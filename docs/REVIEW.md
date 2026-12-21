@@ -8,7 +8,7 @@ Make a separate pass over every change for each of these:
 
 - **Bugs:** the code does what it's meant to, including when something goes wrong.
 - **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
-- **Matches spec.md and plan.md:** the change does what those documents say, with nothing missing and nothing extra. Flag any code or behavior that spec.md doesn't describe, so the spec is updated or the code is removed.
+- **Matches the spec and plan.md:** the change does what spec.md, the area files in docs/specs/ it touches, and plan.md say, with nothing missing and nothing extra. Flag any code or behavior that those spec files don't describe, so the spec is updated or the code is removed. Also check that the area files the change affects, and spec.md when its summary, index or decisions change, were updated in the same change.
 - **Code quality:** the code is simple, has no dead weight and follows the conventions in TECH_STACK.md.
 - **Standards:** check the change against docs/STANDARDS.md and report anything that doesn't meet it.
 
