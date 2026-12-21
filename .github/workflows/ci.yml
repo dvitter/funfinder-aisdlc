@@ -35,9 +35,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-          cache-dependency-path: |
-            src/FunFinder.Web/package-lock.json
-            src/e2e/package-lock.json
+          cache-dependency-path: src/FunFinder.Web/package-lock.json
 
       - uses: astral-sh/setup-uv@v10.4.2
 
@@ -45,21 +43,8 @@ jobs:
         run: npm ci
         working-directory: src/FunFinder.Web
 
-      - name: Install end-to-end test dependencies
-        run: npm ci
-        working-directory: src/e2e
-
-      # The end-to-end tests use the Google Chrome that is already on the runner (see playwright.config.ts).
-      - name: Run all checks
-        run: npm run check
+      # There is no SQL Server on the runner, so the backend and end-to-end tests (which need one) are skipped.
+      # Run them locally with `npm run check`.
+      - name: Run checks that do not need SQL Server
+        run: npm run check -- --no-sql
         working-directory: src/FunFinder.Web
-
-      - name: Upload the Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: playwright-report
-          path: |
-            src/e2e/playwright-report/
-            src/e2e/test-results/
-          if-no-files-found: ignore

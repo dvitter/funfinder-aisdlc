@@ -13,6 +13,8 @@ const win = process.platform === 'win32';
 const npm = win ? 'npm.cmd' : 'npm';
 
 const quick = process.argv.includes('--quick');
+// `--no-sql` (used by CI, which has no SQL Server) skips the backend tests and end-to-end tests, which need one.
+const noSql = process.argv.includes('--no-sql');
 const e2e = path.join(repoRoot, 'src/e2e');
 
 const steps = [
@@ -23,8 +25,8 @@ const steps = [
   { name: 'C# build, analyzers and complexity <= 15 (warnings as errors)', cmd: 'dotnet', args: ['build', '-warnaserror', '--nologo', '-v', 'q'], cwd: repoRoot },
   { name: 'gitleaks (all commits and the working tree)', cmd: 'node', args: ['scripts/gitleaks.mjs'], cwd: webDir },
   { name: 'Web unit tests with coverage >= 80% (Vitest)', cmd: npm, args: ['run', 'test:coverage'], cwd: webDir },
-  { name: 'Backend tests with coverage >= 80% (xUnit)', cmd: npm, args: ['run', 'test:backend'], cwd: webDir },
-  ...(quick ? [] : [{ name: 'End-to-end tests (Playwright)', cmd: npm, args: ['test'], cwd: e2e }]),
+  ...(noSql ? [] : [{ name: 'Backend tests with coverage >= 80% (xUnit)', cmd: npm, args: ['run', 'test:backend'], cwd: webDir }]),
+  ...(quick || noSql ? [] : [{ name: 'End-to-end tests (Playwright)', cmd: npm, args: ['test'], cwd: e2e }]),
 ];
 
 const results = [];
